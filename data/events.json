@@ -1,0 +1,21 @@
+{
+    "events": [
+        {
+            "type": "viewer-record",
+            "i18n": {
+                "en": {
+                    "title": "STUDY ME (Music Video)",
+                    "description": null
+                },
+                "ja": {
+                    "title": "お勉強しといてよ (Music Video)",
+                    "description": null
+                },
+                "es": {
+                    "title": "STUDY ME (Video Musical)",
+                    "description": null
+                }
+            }
+        }
+    ]
+}
