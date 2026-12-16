@@ -4,6 +4,11 @@
     "ja": "日本語"
   },
   "strings": {
-    
+    "nowPlaying": {
+      "heading": {
+        "en": "Now Playing",
+        "ja": "再生中"
+      }
+    }
   }
 }
