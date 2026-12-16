@@ -9,6 +9,12 @@
         "en": "Now Playing",
         "ja": "再生中"
       }
+    },
+    "upNext": {
+      "heading": {
+        "en": "Up Next ({count})",
+        "ja": "次の曲 ({count})"
+      }
     }
   }
 }
