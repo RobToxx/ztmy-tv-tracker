@@ -1,0 +1,35 @@
+.top-bar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.65rem 1rem;
+	border: 1px solid GrayText;
+}
+
+.top-bar-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.top-bar-controls {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.top-bar-tab,
+.top-bar-theme,
+.top-bar-lang {
+	font: inherit;
+	font-size: 0.9rem;
+	padding: 0.35rem 0.75rem;
+	cursor: pointer;
+}
+
+.top-bar-tab.is-active {
+	outline: 2px solid CanvasText;
+	font-weight: 700;
+}

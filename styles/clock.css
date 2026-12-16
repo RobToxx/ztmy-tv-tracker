@@ -1,0 +1,27 @@
+.feature-clock {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.75rem 1.5rem;
+}
+
+.clock-date {
+	font-size: 1rem;
+}
+
+.clock-time {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.clock-time strong {
+	font-size: 1.35rem;
+}
+
+.clock-time span {
+	font-size: 0.85rem;
+}
