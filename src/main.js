@@ -12,6 +12,8 @@ import { Playlist } from "./data/playlist.js";
 import { Timetable } from "./scheduling/timetable.js";
 import { Strings } from "./data/strings.js";
 
+const APP_VERSION = "v0.1.1-preview";
+
 const CATALOG_URL = new URL("../data/catalog.json", import.meta.url);
 const PLAYLISTS_URL = new URL("../data/playlists.json", import.meta.url);
 const STRINGS_URL = new URL("../data/strings.json", import.meta.url);
@@ -64,7 +66,7 @@ async function init() {
 
 		Timetable.init(Playlist.instance, Catalog.instance);
 
-		PageChromeView.initHeader(app);
+		PageChromeView.initHeader(app, APP_VERSION);
 		PageChromeView.initFooter(app);
 
 		TopBar.init(rightColumn, setActiveTab, activeTab);

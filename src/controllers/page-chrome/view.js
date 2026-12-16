@@ -5,16 +5,15 @@ export const PageChromeView = {
 	initFooter
 };
 
-const APP_VERSION = "v0.1.0-preview";
-
 /**
  * @param {HTMLElement} target
+ * @param {string} appVersion
  */
-function initHeader(target) {
+function initHeader(target, appVersion) {
 	
 	const title = Strings.localize(Strings.data.site.title);
 
-	document.title = `${title} (${APP_VERSION})`;
+	document.title = `${title} (${appVersion})`;
 
 	const header = document.createElement("header");
 
@@ -27,7 +26,7 @@ function initHeader(target) {
 	const version = document.createElement("span");
 
 	version.className = "site-version";
-	version.textContent = APP_VERSION;
+	version.textContent = appVersion;
 
 	header.append(h1, version);
 	target.before(header);
