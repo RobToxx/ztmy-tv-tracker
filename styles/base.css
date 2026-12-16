@@ -1,0 +1,22 @@
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, sans-serif;
+	line-height: 1.4;
+}
+
+h2,
+h3,
+h4,
+p,
+dl,
+dd {
+	margin: 0;
+}
+
+#app {
+	margin: 0 auto;
+	padding: 1rem;
+	display: grid;
+	gap: 1rem;
+	align-items: stretch;
+}
