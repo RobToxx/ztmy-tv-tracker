@@ -2,6 +2,7 @@ import { Catalog } from "../../data/catalog.js";
 import { Playlist } from "../../data/playlist.js";
 import { Playback } from "../../scheduling/playback.js";
 import { Timetable } from "../../scheduling/timetable.js";
+import { AboutTrack } from "../about-track/controller.js";
 import { NowPlayingView } from "./view.js";
 
 export const NowPlaying = {
@@ -28,7 +29,9 @@ function init(container) {
 	currentTrackId = null;
 
 	NowPlayingView.init(
-		container, () => {},
+		container, () => {
+			if (currentTrackId) AboutTrack.open(currentTrackId);
+		},
 		Playlist.instance?.stationId
 	);
 }

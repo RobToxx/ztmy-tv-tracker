@@ -2,6 +2,7 @@ import { Catalog } from "../../data/catalog.js";
 import { Playlist } from "../../data/playlist.js";
 import { Playback } from "../../scheduling/playback.js";
 import { Timetable } from "../../scheduling/timetable.js";
+import { AboutTrack } from "../about-track/controller.js";
 import { UpNextView } from "./view.js";
 
 export const UpNext = {
@@ -23,7 +24,7 @@ function init(container, count = DEFAULT_COUNT) {
 	nextUpdateAt = 0;
 	trackCount = count;
 
-	UpNextView.init(container, count, () => {});
+	UpNextView.init(container, count, (trackId) => AboutTrack.open(trackId));
 }
 
 /**

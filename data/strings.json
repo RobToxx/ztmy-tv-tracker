@@ -15,6 +15,36 @@
         "en": "Up Next ({count})",
         "ja": "次の曲 ({count})"
       }
+    },
+    "aboutTrack": {
+      "heading": {
+        "en": "About Track",
+        "ja": "楽曲詳細"
+      },
+      "closeAria": {
+        "en": "Close",
+        "ja": "閉じる"
+      },
+      "duration": {
+        "en": "Duration",
+        "ja": "再生時間"
+      },
+      "nextOnStation": {
+        "en": "Next on station",
+        "ja": "次回放送予定"
+      },
+      "notScheduled": {
+        "en": "Not scheduled in current playlist",
+        "ja": "現在のプレイリストに予定なし"
+      },
+      "openOnYoutube": {
+        "en": "Open on YouTube",
+        "ja": "YouTubeで開く"
+      },
+      "clearFilterAria": {
+        "en": "Clear category filter",
+        "ja": "フィルタを解除"
+      }
     }
   }
 }
