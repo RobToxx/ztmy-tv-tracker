@@ -16,6 +16,32 @@
         "ja": "次の曲 ({count})"
       }
     },
+    "currentCatalog": {
+      "heading": {
+        "en": "Current Catalog",
+        "ja": "カタログ"
+      },
+      "searchPlaceholder": {
+        "en": "Search tracks or sources...",
+        "ja": "曲名・作品名で検索..."
+      },
+      "categoriesBtn": {
+        "en": "Categories",
+        "ja": "カテゴリ"
+      },
+      "all": {
+        "en": "All",
+        "ja": "すべて"
+      },
+      "mv": {
+        "en": "MV",
+        "ja": "MV"
+      },
+      "other": {
+        "en": "Other",
+        "ja": "その他"
+      }
+    },
     "aboutTrack": {
       "heading": {
         "en": "About Track",
