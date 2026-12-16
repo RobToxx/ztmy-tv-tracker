@@ -1,0 +1,123 @@
+.feature-day-schedule {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	max-height: 80vh;
+}
+
+.day-schedule-header {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.day-schedule-top {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.day-schedule-top h2 {
+	font-size: 1rem;
+}
+
+.day-schedule-nav {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.day-schedule-nav button,
+.day-schedule-nav input {
+	font: inherit;
+	font-size: 0.85rem;
+	padding: 0.25rem 0.45rem;
+}
+
+.day-schedule-date {
+	font-size: 0.9rem;
+}
+
+.day-schedule-empty {
+	padding: 1.5rem 0.5rem;
+	text-align: center;
+	font-size: 0.95rem;
+}
+
+.day-schedule-list {
+	margin: 0;
+	padding: 0 0.25rem 0 0;
+	list-style: none;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.day-schedule-btn {
+	width: 100%;
+	display: grid;
+	grid-template-columns: 0.75rem auto 1fr auto;
+	align-items: baseline;
+	gap: 0.5rem;
+	padding: 0.35rem 0.4rem;
+	text-align: left;
+	font: inherit;
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+
+.day-schedule-indicator::before {
+	content: "";
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+}
+
+.day-schedule-item.is-active .day-schedule-btn {
+	outline: 1px solid CanvasText;
+	font-weight: 700;
+}
+
+.day-schedule-item.is-active .day-schedule-indicator::before {
+	content: "▶";
+	width: auto;
+	height: auto;
+	font-size: 0.7rem;
+}
+
+.day-schedule-time,
+.day-schedule-duration {
+	font-variant-numeric: tabular-nums;
+	font-size: 0.82rem;
+	white-space: nowrap;
+}
+
+.day-schedule-title {
+	min-width: 0;
+}
+
+.day-schedule-change {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.4rem 0.6rem;
+	margin: 0.35rem 0;
+	padding: 0.45rem 0.5rem;
+	border-top: 1px dashed GrayText;
+	border-bottom: 1px dashed GrayText;
+	font-size: 0.85rem;
+}
+
+.day-schedule-change-time,
+.day-schedule-change-label {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.day-schedule-change-note {
+	flex-basis: 100%;
+	font-size: 0.82rem;
+}
