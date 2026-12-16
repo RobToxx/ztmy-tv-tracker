@@ -1,5 +1,7 @@
 [![lang-en](https://img.shields.io/badge/lang-en-blue.svg?style=flat-square)](README.md)
 [![lang-ja](https://img.shields.io/badge/lang-ja-red.svg?style=flat-square)](README.ja.md)
+![Version](https://img.shields.io/badge/version-v0.1.1--preview-orange.svg?style=flat-square)
+[![Pages](https://github.com/RobToxx/ztmy-tv-tracker/actions/workflows/pages/pages-build-deployment/badge.svg)](https://robtoxx.github.io/ztmy-tv-tracker/)
 
 # ZTMY TV コミュニティトラッカー
 
