@@ -9,6 +9,12 @@
 	</head>
 	<body>
 		<main id="app">
+			<div class="layout-left" data-slot="left-column"></div>
+			<div class="layout-right" data-slot="right-column">
+				<div class="tab-panel" data-panel="main"></div>
+				<div class="tab-panel" data-panel="schedule" hidden></div>
+				<div class="tab-panel" data-panel="catalog" hidden></div>
+			</div>
 		</main>
 	</body>
 </html>

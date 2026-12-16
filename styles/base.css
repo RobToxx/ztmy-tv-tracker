@@ -1,7 +1,27 @@
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
 body {
 	margin: 0;
 	font-family: system-ui, -apple-system, sans-serif;
 	line-height: 1.4;
+	background: Canvas;
+	color: CanvasText;
 }
 
 h2,
@@ -13,10 +33,116 @@ dd {
 	margin: 0;
 }
 
+.site-header,
+.site-footer {
+	max-width: 1320px;
+	margin: 0 auto;
+	padding: 0.75rem 1rem;
+}
+
+.site-header {
+	padding-bottom: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.6rem;
+}
+
+.site-header h1 {
+	font-size: 1.15rem;
+	font-weight: 700;
+	margin: 0;
+}
+
+.site-version {
+	font-size: 0.8rem;
+	font-variant-numeric: tabular-nums;
+	color: GrayText;
+	padding: 0.1rem 0.45rem;
+	border: 1px solid GrayText;
+}
+
+.site-header {
+	padding-bottom: 0;
+}
+
+.site-header h1 {
+	font-size: 1.15rem;
+	font-weight: 700;
+	margin: 0;
+}
+
+.site-footer {
+	padding-top: 0;
+}
+
+.site-footer p {
+	margin: 0;
+	padding-top: 0.75rem;
+	border-top: 1px solid GrayText;
+	font-size: 0.8rem;
+	color: GrayText;
+}
+
 #app {
+	max-width: 1320px;
 	margin: 0 auto;
 	padding: 1rem;
 	display: grid;
 	gap: 1rem;
+	grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.25fr);
 	align-items: stretch;
+}
+
+.layout-left {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	min-width: 0;
+}
+
+.layout-right {
+	height: 0;
+	min-height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	min-width: 0;
+}
+
+.layout-right > div:not([hidden]) {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.layout-left > section,
+.layout-right > div:not([hidden]) > section {
+	border: 1px solid GrayText;
+	padding: 1rem;
+}
+
+.layout-right > div:not([hidden]) > section {
+	flex: 1;
+	min-height: 0;
+	max-height: none;
+	display: flex;
+	flex-direction: column;
+}
+
+@media (max-width: 860px) {
+	#app {
+		grid-template-columns: 1fr;
+		align-items: start;
+	}
+
+	.layout-right {
+		height: auto;
+		min-height: 0;
+	}
+
+	.layout-right > div:not([hidden]) > section {
+		max-height: 75vh;
+	}
 }
