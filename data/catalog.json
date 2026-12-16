@@ -1,4 +1,5 @@
 {
+  "$schema": "./schemas/catalog.schema.json",
   "tracks": {
     "ura-expo-kuzuri": {
       "length": 295,

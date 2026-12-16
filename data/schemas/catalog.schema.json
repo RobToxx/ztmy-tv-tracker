@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["tracks", "sources"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "tracks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["length", "category", "sourceId", "youtubeId", "title"],
+        "properties": {
+          "length": { "type": "number", "minimum": 1 },
+          "category": {
+            "type": "string",
+            "enum": ["live", "concert", "mv", "special", "audio"]
+          },
+          "sourceId": { "type": ["string", "null"] },
+          "youtubeId": { "type": ["string", "null"] },
+          "title": { "$ref": "./.schema.json#/$defs/localizedText" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "year", "name"],
+        "properties": {
+          "type": { "type": "string" },
+          "year": { "type": "integer", "minimum": 2018 },
+          "name": { "$ref": "./.schema.json#/$defs/localizedText" },
+          "description": { "$ref": "./.schema.json#/$defs/localizedMultiline" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

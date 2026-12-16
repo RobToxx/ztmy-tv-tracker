@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["languages", "strings"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "languages": { "$ref": "./.schema.json#/$defs/localizedText" },
+    "strings": {
+      "type": "object",
+      "additionalProperties": { 
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": { "$ref": "./.schema.json#/$defs/localizedText" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,9 +1,54 @@
 {
+  "$schema": "./schemas/strings.schema.json",
   "languages": {
     "en": "English",
     "ja": "日本語"
   },
   "strings": {
+    "site": {
+      "title": {
+        "en": "ZTMY TV Community Tracker",
+        "ja": "ZTMY TV コミュニティトラッカー"
+      },
+      "disclaimer": {
+        "en": "Unofficial fan-made project. Not affiliated with ZUTOMAYO (ずっと真夜中でいいのに。), ACAね, or Universal Music Japan. Timestamps and rotations are community-maintained estimates.",
+        "ja": "本サイトはファンによる非公式コミュニティトラッカーです。ずっと真夜中でいいのに。・ACAね・ユニバーサル ミュージック合同会社とは一切関係ありません。再生予定時刻は有志のデータに基づく目安です。"
+      }
+    },
+    "topBar": {
+      "languageAria": {
+        "en": "Language",
+        "ja": "言語"
+      },
+      "themeAria": {
+        "en": "Toggle color theme",
+        "ja": "テーマ切り替え"
+      }
+    },
+    "tabs": {
+      "main": {
+        "en": "Main",
+        "ja": "メイン"
+      },
+      "schedule": {
+        "en": "Day Schedule",
+        "ja": "スケジュール"
+      },
+      "catalog": {
+        "en": "Current Catalog",
+        "ja": "カタログ"
+      }
+    },
+    "theme": {
+      "light": {
+        "en": "Light",
+        "ja": "ライト"
+      },
+      "dark": {
+        "en": "Dark",
+        "ja": "ダーク"
+      }
+    },
     "nowPlaying": {
       "heading": {
         "en": "Now Playing",
@@ -14,6 +59,32 @@
       "heading": {
         "en": "Up Next ({count})",
         "ja": "次の曲 ({count})"
+      }
+    },
+    "daySchedule": {
+      "heading": {
+        "en": "Day Schedule",
+        "ja": "スケジュール"
+      },
+      "prevDayAria": {
+        "en": "Previous day",
+        "ja": "前日"
+      },
+      "nextDayAria": {
+        "en": "Next day",
+        "ja": "翌日"
+      },
+      "selectDateAria": {
+        "en": "Select date",
+        "ja": "日付を選択"
+      },
+      "empty": {
+        "en": "No records available for these days.",
+        "ja": "この日の記録はありません。"
+      },
+      "playlistUpdated": {
+        "en": "Playlist updated",
+        "ja": "プレイリスト更新"
       }
     },
     "currentCatalog": {
