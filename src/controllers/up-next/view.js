@@ -26,11 +26,11 @@ let selectTrackHandler = null;
  * @param {(trackId: string) => void} onSelectTrack
  * @param {string} [timeZone=Format.getSystemTimeZone()]
  */
-function init(container, count, onSelectTrack, lang = "en", timeZone = Format.getSystemTimeZone()) {
+function init(container, count, onSelectTrack, timeZone = Format.getSystemTimeZone()) {
 
 	selectTrackHandler = onSelectTrack;
 
-	timeFormatter = Format.createTimeFormatter(timeZone, lang);
+	timeFormatter = Format.createTimeFormatter(timeZone, Strings.lang);
 
 	const root = document.createElement("section");
 
