@@ -37,3 +37,8 @@ interface Playlist {
 	note?: LocalizedText;
 	tracks: string[];
 }
+
+interface StringsData {
+	languages: LocalizedText;
+	strings: Record<string, Record<string, LocalizedText>>;
+}
