@@ -544,7 +544,7 @@
     "ztmy-8bit-vol1": {
       "length": 2592,
       "category": "special",
-      "sourceId": null,
+      "sourceId": "8bit-vol1",
       "youtubeId": null,
       "title": {
         "en": "ZUTOMAYO 8bit Vol.1",
@@ -623,6 +623,45 @@
     }
   },
   "sources": {
+    "8bit-vol1": {
+      "type": "special",
+      "year": 2021,
+      "name": {
+        "en": "ZUTOMAYO 8bit Vol.1"
+      },
+      "description": {
+        "en": [
+          "Collection of limited-edition 8-bit (Famicom-style) arrangement CDs packaged in floppy-disk-style paper sleeves, originally distributed as purchase bonuses for the 2021 studio album 'Gusare'.",
+          "",
+          "Tracklist:",
+          "01. Can't Be Right",
+          "02. Ham",
+          "03. STUDY ME",
+          "04. MILABO",
+          "05. Byoushinwo Kamu",
+          "06. Uni to Kuri",
+          "07. DARKEN",
+          "08. Kansaete Kuyashiiwa",
+          "09. Nouriueno Cracker",
+          "10. Hunch Gray"
+        ],
+        "ja": [
+          "2021年のフルアルバム『ぐされ』の購入特典として配布された、フロッピーディスク風紙ジャケット仕様の限定8bit（ファミコン風）アレンジCDをまとめた音源。",
+          "",
+          "収録曲:",
+          "01. 正しくなれない",
+          "02. ハム",
+          "03. お勉強しといてよ",
+          "04. MILABO",
+          "05. 秒針を噛む",
+          "06. 雲丹と栗",
+          "07. 暗く黒く",
+          "08. 勘冴えて悔しいわ",
+          "09. 脳裏上のクラッカー",
+          "10. 勘ぐれい"
+        ]
+      }
+    },
     "ura-expo": {
       "type": "concert",
       "year": 2025,

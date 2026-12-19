@@ -4,7 +4,7 @@ type LocalizedText = {
 }
 
 type TrackCategory = "live" | "concert" | "mv" | "special" | "audio";
-type SourceType = "concert" | "broadcast" | "series";
+type SourceType = "concert" | "broadcast" | "series" | "special";
 
 interface Catalog {
 	tracks: Record<string, Track>;
