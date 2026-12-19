@@ -14,7 +14,7 @@ function getCycleAt(timetableLength, startTime, now) {
 	const elapsedTime = Math.max(0, (now - startTime) / 1000);
 
 	const cycleIndex = Math.floor(elapsedTime / timetableLength);
-	const cycleElapsed = elapsedTime % timetableLength;
+	const cycleElapsed = elapsedTime - cycleIndex * timetableLength;
 	const cycleStart = startTime + cycleIndex*timetableLength * 1000;
 
 	return { cycleIndex, cycleStart, cycleElapsed };
