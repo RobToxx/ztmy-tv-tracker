@@ -6,7 +6,7 @@
 		<title>ZTMY TV Community Tracker</title>
 		<meta
 			name="description"
-			content="Live schedule, now playing, and cycle timetable for ZTMY TV (ZUTOMAYO / ずっと真夜中でいいのに。 YouTube Station)."
+			content="Unofficial live schedule, now playing, upcoming queue, and catalog for ZTMY TV (ZUTOMAYO / ずっと真夜中でいいのに。YouTube Station). Estimates run client-side from community-maintained JSON rotations."
 		/>
 		<link rel="canonical" href="https://robtoxx.github.io/ztmy-tv-tracker/" />
 		
@@ -14,18 +14,52 @@
 
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://robtoxx.github.io/ztmy-tv-tracker/" />
-		<meta property="og:stie_name" content="ZTMY TV Community Tracker" />
+		<meta property="og:site_name" content="ZTMY TV Community Tracker" />
+		<meta property="og:title" content="ZTMY TV Community Tracker" />
 		<meta 
 			property="og:description"
-			content="Live schedule, now playing, and cycle timetable for ZTMY TV (ZUTOMAYO YouTube Station)."
+			content="Unofficial live schedule, now playing, upcoming queue, and catalog for ZTMY TV (ZUTOMAYO / ずっと真夜中でいいのに。YouTube Station)."
 		/>
 		
 		<meta name="twitter:card" content="summary" />
 		<meta name="twitter:title" content="ZTMY TV Community Tracker" />
 		<meta 
 			name="twitter:description" 
-			content="Live schedule, now playing, and cycle timetable for ZTMY (ZUTOMAYO YouTube Station)." 
+			content="Unofficial live schedule, now playing, upcoming queue, and catalog for ZTMY TV (ZUTOMAYO / ずっと真夜中でいいのに。YouTube Station)."
 		/>
+		
+		<script type="application/ld+json">{
+			"@context": "https://schema.org",
+			"@type": "WebApplication",
+			"name": "ZTMY TV Community Tracker",
+			"url": "https://robtoxx.github.io/ztmy-tv-tracker/",
+			"description": "Unofficial community-maintained tracker for ZTMY TV (ZUTOMAYO / ずっと真夜中でいいのに。 YouTube Station). Estimates the current track, upcoming queue, and daily schedule client-side against the local device clock using static JSON rotation datasets, with no backend server.",
+			"applicationCategory": "EntertainmentApplication",
+			"operatingSystem": "All",
+			"browserRequirements": "Requires a modern browser with JavaScript (ES Modules) enabled.",
+			"isAccessibleForFree": true,
+			"inLanguage": ["en", "ja"],
+			"license": "https://opensource.org/licenses/MIT",
+			"codeRepository": "https://github.com/RobToxx/ztmy-tv-tracker",
+			"usageInfo": "https://github.com/RobToxx/ztmy-tv-tracker#readme",
+			"softwareHelp": "https://github.com/RobToxx/ztmy-tv-tracker/issues",
+			"author": {
+				"@type": "Person",
+				"name": "NotRobToxx",
+				"alternateName": "RobToxx",
+				"url": "https://github.com/RobToxx",
+				"sameAs": [
+					"https://x.com/NotRobToxx"
+				]
+			},
+			"featureList": [
+				"Now Playing: Displays the current track playing at the station along with its playback progress",
+				"Up Next: Shows the next tracks that will play at the station",
+				"Day Schedule: Shows all the tracks that will or have played at the station on a given day with timestamps",
+				"Current Catalog: Lets you browse, search, and filter all tracks currently in rotation on the station",
+				"About Track: Shows source details and the next scheduled play time for a selected track"
+			]
+		}</script>
 		
 		<link rel="stylesheet" href="./styles/base.css" />
 		<link rel="stylesheet" href="./styles/top-bar.css" />
