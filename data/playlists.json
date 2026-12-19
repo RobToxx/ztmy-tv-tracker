@@ -3,10 +3,10 @@
   "playlists": [
     {
       "stationId": "2zKW4oyYVZM",
-      "startedAt": "2026-12-02T00:30:08+09:00",
-      "measuredLength": 43356,
+      "startedAt": "2026-12-02T00:30:24+09:00",
+      "measuredLength": 43355.1,
       "note": {
-        "en": "Base rotation synced after Dec 11 stream check"
+        "en": "Zutomayo 8bit Vol. 1 added"
       },
       "tracks": [
         "ztmy-8bit-vol1",
@@ -79,7 +79,7 @@
     {
       "startedAt": "2026-11-28T14:10:00-06:00",
       "note": {
-        "en": "Previous rotation before December setlist update"
+        "en": "Test setlist"
       },
       "tracks": [
         "study-me-mv",
