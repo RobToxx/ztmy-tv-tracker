@@ -49,6 +49,36 @@
         "ja": "ダーク"
       }
     },
+    "enums": {
+      "live": {
+        "en": "Live",
+        "ja": "ライブ"
+      },
+      "special": {
+        "en": "Special",
+        "ja": "スペシャル"
+      },
+      "concert": {
+        "en": "Concert",
+        "ja": "公演"
+      },
+      "mv": {
+        "en": "Music Video",
+        "ja": "MV"
+      },
+      "audio": {
+        "en": "Audio",
+        "ja": "音源"
+      },
+      "broadcast": {
+        "en": "Broadcast",
+        "ja": "配信"
+      },
+      "series": {
+        "en": "Series",
+        "ja": "シリーズ"
+      }
+    },
     "nowPlaying": {
       "heading": {
         "en": "Now Playing",
