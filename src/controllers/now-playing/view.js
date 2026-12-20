@@ -95,7 +95,7 @@ function renderTrack(title, sourceTitle, category, startedAt, endedAt, length) {
 
 	view.titleBtn.textContent = Strings.localize(title);
 	view.source.textContent = sourceTitle? Strings.localize(sourceTitle) : "";
-	view.category.textContent = category;
+	view.category.textContent = Strings.localize(Strings.data.enums[category]);
 	view.window.textContent = `${timeFormatter.format(startedAt)} – ${timeFormatter.format(endedAt)}`;
 	view.duration.textContent = Format.duration(length);
 }
