@@ -6,7 +6,9 @@
       "startedAt": "2026-12-02T00:30:24+09:00",
       "measuredLength": 43355.1,
       "note": {
-        "en": "Zutomayo 8bit Vol. 1 added"
+        "en": "Zutomayo 8bit Vol. 1 added",
+        "ja": "Zutomayo 8bit Vol. 1 を追加",
+        "es": "Zutomayo 8bit Vol. 1 añadido"
       },
       "tracks": [
         "ztmy-8bit-vol1",
@@ -79,7 +81,9 @@
     {
       "startedAt": "2026-11-28T14:10:00-06:00",
       "note": {
-        "en": "Test setlist"
+        "en": "Test setlist",
+        "ja": "テスト用セットリスト",
+        "es": "Lista de canciones de prueba"
       },
       "tracks": [
         "study-me-mv",
