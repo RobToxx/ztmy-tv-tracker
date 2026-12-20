@@ -2,175 +2,213 @@
   "$schema": "./schemas/strings.schema.json",
   "languages": {
     "en": "English",
-    "ja": "日本語"
+    "ja": "日本語",
+    "es": "Español"
   },
   "strings": {
     "site": {
       "title": {
         "en": "ZTMY TV Community Tracker",
-        "ja": "ZTMY TV コミュニティトラッカー"
+        "ja": "ZTMY TV コミュニティトラッカー",
+        "es": "ZTMY TV Tracker Comunitario"
       },
       "disclaimer": {
         "en": "Unofficial fan-made project. Not affiliated with ZUTOMAYO (ずっと真夜中でいいのに。), ACAね, or Universal Music Japan. Timestamps and rotations are community-maintained estimates.",
-        "ja": "本サイトはファンによる非公式コミュニティトラッカーです。ずっと真夜中でいいのに。・ACAね・ユニバーサル ミュージック合同会社とは一切関係ありません。再生予定時刻は有志のデータに基づく目安です。"
+        "ja": "本サイトはファンによる非公式コミュニティトラッカーです。ずっと真夜中でいいのに。・ACAね・ユニバーサル ミュージック合同会社とは一切関係ありません。再生予定時刻は有志のデータに基づく目安です。",
+        "es": "Proyecto no oficial hecho por fans. Sin afiliación con ZUTOMAYO (ずっと真夜中でいいのに。), ACAね o Universal Music Japan. Los horarios y rotaciones son estimaciones mantenidas por la comunidad."
       }
     },
     "topBar": {
       "languageAria": {
         "en": "Language",
-        "ja": "言語"
+        "ja": "言語",
+        "es": "Idioma"
       },
       "themeAria": {
         "en": "Toggle color theme",
-        "ja": "テーマ切り替え"
+        "ja": "テーマ切り替え",
+        "es": "Alternar tema"
       }
     },
     "tabs": {
       "main": {
         "en": "Main",
-        "ja": "メイン"
+        "ja": "メイン",
+        "es": "Principal"
       },
       "schedule": {
         "en": "Day Schedule",
-        "ja": "スケジュール"
+        "ja": "スケジュール",
+        "es": "Horario del día"
       },
       "catalog": {
         "en": "Current Catalog",
-        "ja": "カタログ"
+        "ja": "カタログ",
+        "es": "Catálogo actual"
       }
     },
     "theme": {
       "light": {
         "en": "Light",
-        "ja": "ライト"
+        "ja": "ライト",
+        "es": "Claro"
       },
       "dark": {
         "en": "Dark",
-        "ja": "ダーク"
+        "ja": "ダーク",
+        "es": "Oscuro"
       }
     },
     "enums": {
       "live": {
         "en": "Live",
-        "ja": "ライブ"
+        "ja": "ライブ",
+        "es": "En vivo"
       },
       "special": {
         "en": "Special",
-        "ja": "スペシャル"
+        "ja": "スペシャル",
+        "es": "Especial"
       },
       "concert": {
         "en": "Concert",
-        "ja": "公演"
+        "ja": "公演",
+        "es": "Concierto"
       },
       "mv": {
         "en": "Music Video",
-        "ja": "MV"
+        "ja": "MV",
+        "es": "Video musical"
       },
       "audio": {
         "en": "Audio",
-        "ja": "音源"
+        "ja": "音源",
+        "es": "Audio"
       },
       "broadcast": {
         "en": "Broadcast",
-        "ja": "配信"
+        "ja": "配信",
+        "es": "Emisión"
       },
       "series": {
         "en": "Series",
-        "ja": "シリーズ"
+        "ja": "シリーズ",
+        "es": "Serie"
       }
     },
     "nowPlaying": {
       "heading": {
         "en": "Now Playing",
-        "ja": "再生中"
+        "ja": "再生中",
+        "es": "En reproducción"
       }
     },
     "upNext": {
       "heading": {
         "en": "Up Next ({count})",
-        "ja": "次の曲 ({count})"
+        "ja": "次の曲 ({count})",
+        "es": "A continuación ({count})"
       }
     },
     "daySchedule": {
       "heading": {
         "en": "Day Schedule",
-        "ja": "スケジュール"
+        "ja": "スケジュール",
+        "es": "Horario del día"
       },
       "prevDayAria": {
         "en": "Previous day",
-        "ja": "前日"
+        "ja": "前日",
+        "es": "Día anterior"
       },
       "nextDayAria": {
         "en": "Next day",
-        "ja": "翌日"
+        "ja": "翌日",
+        "es": "Día siguiente"
       },
       "selectDateAria": {
         "en": "Select date",
-        "ja": "日付を選択"
+        "ja": "日付を選択",
+        "es": "Seleccionar fecha"
       },
       "empty": {
-        "en": "No records available for these days.",
-        "ja": "この日の記録はありません。"
+        "en": "No records available for this day.",
+        "ja": "この日の記録はありません。",
+        "es": "No hay registros disponibles para este día."
       },
       "playlistUpdated": {
         "en": "Playlist updated",
-        "ja": "プレイリスト更新"
+        "ja": "プレイリスト更新",
+        "es": "Lista de reproducción actualizada"
       }
     },
     "currentCatalog": {
       "heading": {
         "en": "Current Catalog",
-        "ja": "カタログ"
+        "ja": "カタログ",
+        "es": "Catálogo actual"
       },
       "searchPlaceholder": {
         "en": "Search tracks or sources...",
-        "ja": "曲名・作品名で検索..."
+        "ja": "曲名・作品名で検索...",
+        "es": "Buscar pistas o fuentes..."
       },
       "categoriesBtn": {
         "en": "Categories",
-        "ja": "カテゴリ"
+        "ja": "カテゴリ",
+        "es": "Categorías"
       },
       "all": {
         "en": "All",
-        "ja": "すべて"
+        "ja": "すべて",
+        "es": "Todo"
       },
       "mv": {
         "en": "Music Video",
-        "ja": "MV"
+        "ja": "MV",
+        "es": "Video musical"
       },
       "other": {
         "en": "Other",
-        "ja": "その他"
+        "ja": "その他",
+        "es": "Otros"
       }
     },
     "aboutTrack": {
       "heading": {
         "en": "About Track",
-        "ja": "楽曲詳細"
+        "ja": "楽曲詳細",
+        "es": "Acerca de"
       },
       "closeAria": {
         "en": "Close",
-        "ja": "閉じる"
+        "ja": "閉じる",
+        "es": "Cerrar"
       },
       "duration": {
-        "en": "Duration",
-        "ja": "再生時間"
+        "en": "Length",
+        "ja": "再生時間",
+        "es": "Duración"
       },
       "nextOnStation": {
         "en": "Next on station",
-        "ja": "次回放送予定"
+        "ja": "次回放送予定",
+        "es": "Siguiente emisión"
       },
       "notScheduled": {
         "en": "Not scheduled in current playlist",
-        "ja": "現在のプレイリストに予定なし"
+        "ja": "現在のプレイリストに予定なし",
+        "es": "No disponible en la lista de reproducción actual"
       },
       "openOnYoutube": {
         "en": "Open on YouTube",
-        "ja": "YouTubeで開く"
+        "ja": "YouTubeで開く",
+        "es": "Abrir en YouTube"
       },
       "clearFilterAria": {
         "en": "Clear category filter",
-        "ja": "フィルタを解除"
+        "ja": "フィルタを解除",
+        "es": "Quitar filtro de categoría"
       }
     }
   }
