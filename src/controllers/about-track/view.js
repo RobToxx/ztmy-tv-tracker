@@ -129,7 +129,7 @@ function render(trackId, track, source, nextPlayAt) {
 	if (source) {
 
 		view.sourceName.textContent = Strings.localize(source.name);
-		view.sourceMeta.textContent = `${source.type} · ${source.year}`;
+		view.sourceMeta.textContent = `${Strings.localize(Strings.data.enums[source.type])} · ${source.year}`;
 
 		if (source.description) {
 
