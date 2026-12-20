@@ -121,7 +121,7 @@ function render(trackId, track, source, nextPlayAt) {
 
 	view.title.textContent = primaryTitle;
 	view.altTitle.textContent = secondaryTitle ?? "";
-	view.category.textContent = track.category;
+	view.category.textContent = Strings.localize(Strings.data.enums[track.category]);
 	view.duration.textContent = Format.duration(track.length);
 
 	renderNextPlay(nextPlayAt);
