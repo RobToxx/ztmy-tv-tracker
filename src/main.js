@@ -12,7 +12,7 @@ import { Playlist } from "./data/playlist.js";
 import { Timetable } from "./scheduling/timetable.js";
 import { Strings } from "./data/strings.js";
 
-const APP_VERSION = "v0.2.0";
+const APP_VERSION = "v0.2.1";
 
 const CATALOG_URL = new URL("../data/catalog.json", import.meta.url);
 const PLAYLISTS_URL = new URL("../data/playlists.json", import.meta.url);
