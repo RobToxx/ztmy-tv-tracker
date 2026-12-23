@@ -41,14 +41,14 @@ function run(now) {
 	);
 
 	const timetableIndex = Playback.getTimetableIndexAt(
-		Timetable.instance,
+		Timetable.current,
 		cycleElapsed
 	);
 
 	if (timetableIndex === -1) return;
 
-	const currentEntry = Timetable.instance[timetableIndex];
-	const nextEntries = Playback.getNextTracks(Timetable.instance, timetableIndex, trackCount);
+	const currentEntry = Timetable.current[timetableIndex];
+	const nextEntries = Playback.getNextTracks(Timetable.current, timetableIndex, trackCount);
 
 	nextUpdateAt = cycleStart + currentEntry.endOffset * 1000;
 
@@ -58,8 +58,8 @@ function run(now) {
 
 	for (const entry of nextEntries) {
 		
-		const track = Catalog.instance.tracks[entry.trackId];
-		const source = track?.sourceId? Catalog.instance.sources[track.sourceId] : undefined;
+		const track = Catalog.tracks[entry.trackId];
+		const source = track?.sourceId? Catalog.sources[track.sourceId] : undefined;
 
 		items.push({
 			trackId: entry.trackId,

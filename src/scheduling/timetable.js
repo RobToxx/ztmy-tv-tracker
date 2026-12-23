@@ -2,28 +2,20 @@ import { Catalog } from "../data/catalog.js";
 import { Playlist } from "../data/playlist.js";
 import { deepFreeze } from "../utils/freeze.js";
 
-export const Timetable = {
-	get instance() { return timetable },
-	get length() { return length },
-	init,
+export const Timetable = deepFreeze({
+	...init(),
 	compute
-}
+});
 
-/** @type {Timetable} */
-let timetable = deepFreeze([]);
-let length = 0;
 
-/**
- * @param {Playlist} playlist 
- * @param {Catalog} catalog
- */
-function init(playlist, catalog) {
+function init() {
 
-	const rawLength = Playlist.calculateLength(playlist, catalog);
+	const playlist = Playlist.current;
+	const rawLength = Playlist.calculateLength(playlist, Catalog);
 
-	[timetable, length] = deepFreeze(
-		compute(playlist, rawLength, catalog)
-	);
+	const [current, length] = compute(playlist, rawLength, Catalog);
+
+	return { current, length }
 }
 
 /**

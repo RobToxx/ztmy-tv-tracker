@@ -30,7 +30,7 @@ function init(container) {
 	searchQuery = "";
 	isCategoriesOpen = false;
 
-	const uniqueIds = new Set(Playlist.instance?.tracks ?? []);
+	const uniqueIds = new Set(Playlist.current?.tracks ?? []);
 
 	availableTrackIds = [];
 
@@ -42,13 +42,13 @@ function init(container) {
 
 	for (const trackId of uniqueIds) {
 
-		const track = Catalog.instance.tracks[trackId];
+		const track = Catalog.tracks[trackId];
 
 		if (!track) continue;
 
 		availableTrackIds.push(trackId);
 
-		const source = track.sourceId? Catalog.instance.sources[track.sourceId] : undefined;
+		const source = track.sourceId? Catalog.sources[track.sourceId] : undefined;
 
 		if (source && track.sourceId) {
 
@@ -169,8 +169,8 @@ function applyFilters() {
 
 	for (const trackId of availableTrackIds) {
 
-		const track = Catalog.instance.tracks[trackId];
-		const source = track.sourceId? Catalog.instance.sources[track.sourceId] : undefined;
+		const track = Catalog.tracks[trackId];
+		const source = track.sourceId? Catalog.sources[track.sourceId] : undefined;
 
 		if (selectedBucket && getTrackBucket(track, source) !== selectedBucket) continue;
 		if (searchQuery && !matchesQuery(track, source, searchQuery)) continue;
