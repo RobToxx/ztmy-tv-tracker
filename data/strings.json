@@ -172,6 +172,11 @@
         "en": "Other",
         "ja": "その他",
         "es": "Otros"
+      },
+      "clearFilterAria": {
+        "en": "Clear category filter",
+        "ja": "フィルタを解除",
+        "es": "Quitar filtro de categoría"
       }
     },
     "aboutTrack": {
@@ -204,11 +209,6 @@
         "en": "Open on YouTube",
         "ja": "YouTubeで開く",
         "es": "Abrir en YouTube"
-      },
-      "clearFilterAria": {
-        "en": "Clear category filter",
-        "ja": "フィルタを解除",
-        "es": "Quitar filtro de categoría"
       }
     }
   }
