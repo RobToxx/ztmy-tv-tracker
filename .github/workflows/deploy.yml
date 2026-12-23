@@ -26,20 +26,33 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build bundle into _site
+      - name: Copy static files to _site
         run: |
-          mkdir -p _site/src
+          mkdir -p _site/src _site/styles
           cp index.html _site/
-          cp -r data styles _site/
+          cp -r data _site/
           for f in robots.txt sitemap.xml favicon.ico favicon.svg; do
             [ -f "$f" ] && cp "$f" _site/
           done
-          # Preserve directory depth so relative ../data/* and index.html paths stay valid
-          npx --yes esbuild src/main.js \
+
+      - name: Bundle JavaScript
+        run: npx --yes esbuild src/main.js \
             --bundle \
             --format=esm \
             --minify \
             --outfile=_site/src/main.js
+
+      - name: Bundle CSS
+        run: npx --yes esbuild styles/main.css \
+            --bundle \
+            --minify \
+            --outfile=_site/styles/main.css
+
+      - name: Version assets
+        run: |
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          grep -q "__BUILD_HASH__" _site/index.html || { echo "Error: __BUILD_HASH__ not found in _site/index.html"; exit 1; }
+          sed -i "s|__BUILD_HASH__|${SHORT_SHA}|g" _site/index.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
