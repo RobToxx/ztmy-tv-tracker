@@ -1,43 +1,26 @@
 import { deepFreeze } from "../utils/freeze.js";
-import { fetchJson } from "../utils/json.js";
+import rawStrings from "../../data/strings.json" with { type: "json" };
 
 const STORAGE_KEY = "ztmy-tracker-lang";
 const DEFAULT_LANG = "en";
 
-export const Strings = {
-	get lang() { return currentLang; },
-	get languages() { return data.languages },
-	get data() { return data.strings },
-	init,
+let currentLang = DEFAULT_LANG;
+
+document.documentElement.lang = currentLang;
+
+export const Strings = deepFreeze({
+	lang: currentLang,
+	languages: rawStrings.languages,
+	data: rawStrings.strings,
 	setLang,
 	localize
-};
+});
 
 /** @type {StringsData} */
 let data = deepFreeze({
 	languages: { [DEFAULT_LANG]: "English" },
 	strings: {}
 });
-
-let currentLang = DEFAULT_LANG;
-
-/**
-* @param {string | URL} url
- */
-async function init(url) {
-
-	/** @type {StringsData} */
-	const raw = await fetchJson(url);
-
-	data = {
-		languages: raw.languages ?? data.languages,
-		strings: raw.strings ?? {}
-	};
-
-	currentLang = getLang();
-
-	document.documentElement.lang = currentLang;
-}
 
 /**
  * @param {LocalizedText?} localizedText

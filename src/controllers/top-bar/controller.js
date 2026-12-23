@@ -7,7 +7,7 @@ export const TopBar = {
 	setActiveTab
 };
 
-const TAB_IDS = ["main", "schedule", "catalog"];
+const TAB_IDS = /** @type {const} */ (["main", "schedule", "catalog"]);
 
 /** @type {((tab: string) => void) | null} */
 let changeTabHandler = null;

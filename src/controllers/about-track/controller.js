@@ -45,11 +45,11 @@ function run(now) {
  */
 function open(trackId, now = Date.now()) {
 
-	const track = Catalog.instance.tracks[trackId];
+	const track = Catalog.tracks[trackId];
 
 	if (!track) return;
 
-	const source = track.sourceId? Catalog.instance.sources[track.sourceId] : null;
+	const source = track.sourceId? Catalog.sources[track.sourceId] : null;
 	const nextPlayAt = findNextPlayAt(trackId, now);
 
 	activeTrackId = trackId;
@@ -73,7 +73,7 @@ function close() {
  */
 function findNextPlayAt(trackId, now) {
 
-	const len = Timetable.instance.length;
+	const len = Timetable.current.length;
 
 	if (!len || Timetable.length <= 0) return null;
 
@@ -83,14 +83,14 @@ function findNextPlayAt(trackId, now) {
 		now
 	);
 
-	const currentIndex = Playback.getTimetableIndexAt(Timetable.instance, cycleElapsed);
+	const currentIndex = Playback.getTimetableIndexAt(Timetable.current, cycleElapsed);
 
 	if (currentIndex === -1) return null;
 
 	for (let i = 1; i <= len; i++) {
 
 		const rawIndex = currentIndex + i;
-		const entry = Timetable.instance[rawIndex % len];
+		const entry = Timetable.current[rawIndex % len];
 
 		if (entry.trackId === trackId) {
 			

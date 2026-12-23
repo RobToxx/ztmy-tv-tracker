@@ -60,11 +60,11 @@ function build(dayStart, dayEnd) {
 			});
 		}
 
-		const nominalLength = Playlist.calculateLength(playlist, Catalog.instance);
+		const nominalLength = Playlist.calculateLength(playlist, Catalog);
 
 		if (nominalLength <= 0) continue;
 
-		const [timetable, effectiveLength] = Timetable.compute(playlist, nominalLength, Catalog.instance);
+		const [timetable, effectiveLength] = Timetable.compute(playlist, nominalLength, Catalog);
 
 		if (!timetable.length || effectiveLength <= 0) continue;
 
@@ -86,7 +86,7 @@ function build(dayStart, dayEnd) {
 
 			if (trackStart >= segEnd) break;
 
-			const track = Catalog.instance.tracks[entry.trackId];
+			const track = Catalog.tracks[entry.trackId];
 
 			items.push({
 				kind: "track",

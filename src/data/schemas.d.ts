@@ -20,7 +20,7 @@ interface Track {
 }
 
 interface Source {
-	type: string;
+	type: SourceType;
 	year: number;
 	name: LocalizedText, 
 	description?: LocalizedText 

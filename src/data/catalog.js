@@ -1,36 +1,57 @@
 import { deepFreeze } from "../utils/freeze.js";
-import { fetchJson } from "../utils/json.js";
+import rawCatalog from "../../data/catalog.json" with { type: "json" };
 
-export const Catalog = {
-	get instance() { return catalog },
-	init
-}
-
-/** @type {Catalog} */
-let catalog = deepFreeze({ tracks: {}, sources: {} });
+export const Catalog = deepFreeze({
+	...init()
+});
 
 /**
-* @param {string | URL} url
+ * @returns {Catalog}
  */
-async function init(url) {
+function init() {
 
-	const rawCatalog = await fetchJson(url);
+	/** @type {Record<string, Track>} */
+	const tracks = {};
 
-	for (const source of Object.values(rawCatalog.sources)) {
+	for (const [id, track] of Object.entries(rawCatalog.tracks)) {
 
-		if (!source.description) continue;
-
-		for (const [lang, lines] of Object.entries(source.description)) {
-			
-			if (Array.isArray(lines)) {
-				
-				source.description[lang] = lines.join("\n");
-			}
+		tracks[id] = {
+			...track,
+			category: /** @type {TrackCategory} */ (track.category)
 		}
 	}
 
-	catalog = deepFreeze(
-		rawCatalog
-	);
+	/** @type {Record<string, Source>} */
+	const sources = {};
+
+	for (const [id, source] of Object.entries(rawCatalog.sources)) {
+
+		if (!source.description) { 
+
+			sources[id] = {
+				...source,
+				type: /** @type {SourceType} */ (source.type),
+				description: undefined
+			};
+
+			continue;
+		}
+
+		/** @type {LocalizedText} */
+		const description = { en: "" };
+
+		for (const [lang, lines] of Object.entries(source.description)) {
+
+			description[lang] = Array.isArray(lines)? lines.join("\n") : lines;
+		}
+
+		sources[id] = {
+			...source,
+			type: /** @type {SourceType} */ (source.type),
+			description
+		};
+	}
+
+	return { tracks, sources};
 }
 
