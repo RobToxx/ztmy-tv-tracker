@@ -32,7 +32,9 @@ jobs:
           cp index.html _site/
           cp -r data _site/
           for f in robots.txt sitemap.xml favicon.ico favicon.svg; do
-            [ -f "$f" ] && cp "$f" _site/
+            if [ -f "$f" ]; then
+              cp "$f" _site/
+            fi
           done
 
       - name: Bundle JavaScript
