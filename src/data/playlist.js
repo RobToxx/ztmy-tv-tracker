@@ -1,41 +1,28 @@
 import { deepFreeze } from "../utils/freeze.js";
-import { fetchJson } from "../utils/json.js";
+import rawHistory from "../../data/playlists.json" with { type: "json" };
 
-export const Playlist = {
-	get history() { return history },
-	get instance() { return instance },
-	get startTime() { return startTime },
-	init,
+export const Playlist = deepFreeze({
+	...init(),
 	calculateLength
-}
+});
 
-/** @type{Playlist[]} */
-let history = deepFreeze([]);
-/** @type{Playlist} */
-let instance = { startedAt: "", tracks: [""] };
-let startTime = 0;
 
-/**
-* @param {string | URL} url
- */
-async function init(url) {
+function init() {
 
-	/** @type{PlaylistHistory} */
-	const rawHistory = await fetchJson(url);
-
-	rawHistory.playlists.sort(
+	/** @type {Playlist[]} */
+	const history = [...rawHistory.playlists].sort(
 		(a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt)
 	);
 
-	history = deepFreeze(
-		rawHistory.playlists
-	);
+	const current = history[history.length - 1];
 
-	instance = deepFreeze(
-		[...history].reverse()[0]
-	);
+	const startTime = Date.parse(current.startedAt);
 
-	startTime = Date.parse(instance.startedAt);
+	return {
+		history,
+		current,
+		startTime
+	};
 }
 
 /**

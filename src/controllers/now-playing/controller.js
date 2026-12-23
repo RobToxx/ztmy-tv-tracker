@@ -32,7 +32,7 @@ function init(container) {
 		container, () => {
 			if (currentTrackId) AboutTrack.open(currentTrackId);
 		},
-		Playlist.instance?.stationId
+		Playlist.current?.stationId
 	);
 }
 
@@ -65,15 +65,15 @@ function updateTrack(now) {
 	);
 
 	const timetableIndex = Playback.getTimetableIndexAt(
-		Timetable.instance,
+		Timetable.current,
 		cycleElapsed
 	);
 
 	if (timetableIndex === -1) return;
 
-	const entry = Timetable.instance[timetableIndex];
-	const track = Catalog.instance.tracks[entry.trackId];
-	const source = track.sourceId? Catalog.instance.sources[track.sourceId] : null;
+	const entry = Timetable.current[timetableIndex];
+	const track = Catalog.tracks[entry.trackId];
+	const source = track.sourceId? Catalog.sources[track.sourceId] : null;
 
 	currentTrackId = entry.trackId;
 	trackStartedAt = cycleStart + entry.startOffset * 1000;
