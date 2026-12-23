@@ -38,14 +38,16 @@ jobs:
           done
 
       - name: Bundle JavaScript
-        run: npx --yes esbuild src/main.js \
+        run: |
+          npx --yes esbuild src/main.js \
             --bundle \
             --format=esm \
             --minify \
             --outfile=_site/src/main.js
 
       - name: Bundle CSS
-        run: npx --yes esbuild styles/main.css \
+        run: |
+          npx --yes esbuild styles/main.css \
             --bundle \
             --minify \
             --outfile=_site/styles/main.css
