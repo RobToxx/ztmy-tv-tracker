@@ -84,7 +84,7 @@ function init(container, onSelectTrack, stationId, timeZone = Format.getSystemTi
 /**
  * @param {LocalizedText} title
  * @param {LocalizedText | undefined} sourceTitle
- * @param {string} category
+ * @param {TrackCategory} category
  * @param {number} startedAt
  * @param {number} endedAt
  * @param {number} length
