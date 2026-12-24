@@ -1,14 +1,42 @@
 {
   "$schema": "./schemas/catalog.schema.json",
   "tracks": {
-    "xmas-block-2026": {
-      "length": 787,
+    "xmas-2026-apikura-rehearsal": {
+      "length": 485,
       "category": "special",
       "sourceId": null,
       "youtubeId": null,
       "title": {
-        "en": "Christmas Special Block (Temporary)",
-        "ja": "クリスマス特別ブロック（仮）"
+        "en": "Apikura Christmas Rehearsal",
+        "ja": "アピクラクリスマスリハ"
+      }
+    },
+    "xmas-2026-merry-xmas": {
+      "length": 109,
+      "category": "special",
+      "sourceId": null,
+      "youtubeId": null,
+      "title": {
+        "en": "merry xmas 🏴‍☠"
+      }
+    },
+    "xmas-2026-vertical-clip": {
+      "length": 113,
+      "category": "special",
+      "sourceId": null,
+      "youtubeId": null,
+      "title": {
+        "en": "🌲🕯 "
+      }
+    },
+    "xmas-2026-christmas-eve-cover": {
+      "length": 80,
+      "category": "special",
+      "sourceId": null,
+      "youtubeId": null,
+      "title": {
+        "en": "[Cover Acoustic] Tatsuro Yamashita / Christmas Eve",
+        "ja": "【Cover弾き語り】山下達郎 / クリスマスイヴ"
       }
     },
     "ura-expo-kuzuri": {

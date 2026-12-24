@@ -83,12 +83,15 @@
       "startedAt": "2026-12-24T06:38:44-06:00",
       "measuredLength": 787,
       "note": {
-        "en": "Temporary Christmas block (pending confirmation)",
-        "ja": "クリスマス特別ブロック（仮・継続確認中）",
-        "es": "Bloque temporal de Navidad (pendiente de confirmar)"
+        "en": "Christmas special block (track lengths estimated)",
+        "ja": "クリスマス特別ブロック（各曲の長さは推定）",
+        "es": "Bloque especial de Navidad (duraciones estimadas)"
       },
       "tracks": [
-        "xmas-block-2026"
+        "xmas-2026-apikura-rehearsal",
+        "xmas-2026-merry-xmas",
+        "xmas-2026-vertical-clip",
+        "xmas-2026-christmas-eve-cover"
       ]
     },
     {
