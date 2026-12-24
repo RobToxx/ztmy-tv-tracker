@@ -40,7 +40,7 @@ function init(container, onSelectTrack, stationId, timeZone = Format.getSystemTi
 	const root = document.createElement("section");
 	root.className = "feature-now-playing";
 	root.innerHTML = `
-		<h2>${Strings.localize(Strings.data.nowPlaying.heading)}</h2>
+		<h2>${Strings.localize(Strings.nowPlaying.heading)}</h2>
 		<div class="np-player-wrapper">
 			<iframe
 				class="np-station-player"
@@ -95,7 +95,7 @@ function renderTrack(title, sourceTitle, category, startedAt, endedAt, length) {
 
 	view.titleBtn.textContent = Strings.localize(title);
 	view.source.textContent = sourceTitle? Strings.localize(sourceTitle) : "";
-	view.category.textContent = Strings.localize(Strings.data.enums[category]);
+	view.category.textContent = Strings.localize(Strings.enums[category]);
 	view.window.textContent = `${timeFormatter.format(startedAt)} – ${timeFormatter.format(endedAt)}`;
 	view.duration.textContent = Format.duration(length);
 }

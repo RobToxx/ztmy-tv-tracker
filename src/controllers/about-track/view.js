@@ -47,12 +47,12 @@ function init(container, onClose, timeZone = Format.getSystemTimeZone()) {
 	root.hidden = true;
 	root.innerHTML = `
 		<header class="about-track-header">
-			<h2>${Strings.localize(Strings.data.aboutTrack.heading)}</h2>
+			<h2>${Strings.localize(Strings.aboutTrack.heading)}</h2>
 			<button 
 				type="button" 
 				data-role="close" 
 				class="about-track-close" 
-				aria-label="${Strings.localize(Strings.data.aboutTrack.closeAria)}"
+				aria-label="${Strings.localize(Strings.aboutTrack.closeAria)}"
 			>×</button>
 		</header>
 		<div class="about-track-body">
@@ -69,9 +69,9 @@ function init(container, onClose, timeZone = Format.getSystemTimeZone()) {
 				></iframe>
 			</div>
 			<dl class="about-track-meta">
-				<dt>${Strings.localize(Strings.data.aboutTrack.duration)}</dt>
+				<dt>${Strings.localize(Strings.aboutTrack.duration)}</dt>
 				<dd data-role="duration">00:00</dd>
-				<dt>${Strings.localize(Strings.data.aboutTrack.nextOnStation)}</dt>
+				<dt>${Strings.localize(Strings.aboutTrack.nextOnStation)}</dt>
 				<dd data-role="next-play">-</dd>
 			</dl>
 			<section class="about-track-source">
@@ -121,7 +121,7 @@ function render(trackId, track, source, nextPlayAt) {
 
 	view.title.textContent = primaryTitle;
 	view.altTitle.textContent = secondaryTitle ?? "";
-	view.category.textContent = Strings.localize(Strings.data.enums[track.category]);
+	view.category.textContent = Strings.localize(Strings.enums[track.category]);
 	view.duration.textContent = Format.duration(track.length);
 
 	renderNextPlay(nextPlayAt);
@@ -129,7 +129,7 @@ function render(trackId, track, source, nextPlayAt) {
 	if (source) {
 
 		view.sourceName.textContent = Strings.localize(source.name);
-		view.sourceMeta.textContent = `${Strings.localize(Strings.data.enums[source.type])} · ${source.year}`;
+		view.sourceMeta.textContent = `${Strings.localize(Strings.enums[source.type])} · ${source.year}`;
 
 		if (source.description) {
 
@@ -171,7 +171,7 @@ function renderNextPlay(nextPlayAt) {
 
 	view.nextPlay.textContent = nextPlayAt !== null? 
 		`${dateFormatter.format(nextPlayAt)} ${timeFormatter.format(nextPlayAt)}`
-		: Strings.localize(Strings.data.aboutTrack.notScheduled);
+		: Strings.localize(Strings.aboutTrack.notScheduled);
 }
 
 function hide() {

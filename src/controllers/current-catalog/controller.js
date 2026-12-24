@@ -75,11 +75,11 @@ function init(container) {
 	}
 
 	if (hasStandaloneMv) {
-		availableBuckets.push([GROUP_MV, Strings.localize(Strings.data.currentCatalog.mv)]);
+		availableBuckets.push([GROUP_MV, Strings.localize(Strings.currentCatalog.mv)]);
 	}
 
 	if (hasStandaloneOther) {
-		availableBuckets.push([GROUP_OTHER, Strings.localize(Strings.data.currentCatalog.other)]);
+		availableBuckets.push([GROUP_OTHER, Strings.localize(Strings.currentCatalog.other)]);
 	}
 
 	CurrentCatalogView.init(

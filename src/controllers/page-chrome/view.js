@@ -11,7 +11,7 @@ export const PageChromeView = {
  */
 function initHeader(target, appVersion) {
 	
-	const title = Strings.localize(Strings.data.site.title);
+	const title = Strings.localize(Strings.site.title);
 
 	document.title = `${title} (${appVersion})`;
 
@@ -41,7 +41,7 @@ function initFooter(target) {
 	footer.className = "site-footer";
 
 	const p = document.createElement("p");
-	p.textContent = Strings.localize(Strings.data.site.disclaimer);
+	p.textContent = Strings.localize(Strings.site.disclaimer);
 
 	footer.appendChild(p);
 	target.after(footer);
