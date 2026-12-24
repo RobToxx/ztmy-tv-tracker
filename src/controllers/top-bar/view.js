@@ -59,13 +59,13 @@ function init(container, tabs, languages, initialThemeLabel, onSelectTab, onTogg
 	themeBtn.className = "top-bar-theme";
 	themeBtn.textContent = initialThemeLabel;
 
-	themeBtn.setAttribute("aria-label", Strings.localize(Strings.data.topBar.themeAria));
+	themeBtn.setAttribute("aria-label", Strings.localize(Strings.topBar.themeAria));
 	themeBtn.addEventListener("click", onToggleTheme);
 
 	const langSelect = document.createElement("select");
 
 	langSelect.className = "top-bar-lang";
-	langSelect.setAttribute("aria-label", Strings.localize(Strings.data.topBar.languageAria));
+	langSelect.setAttribute("aria-label", Strings.localize(Strings.topBar.languageAria));
 
 	for (const [code, label] of Object.entries(languages)) {
 

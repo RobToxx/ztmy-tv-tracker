@@ -53,21 +53,21 @@ function init(container, onPrevDay, onNextDay, onPickDate, onSelectTrack, timeZo
 	root.innerHTML = `
 		<header class="day-schedule-header">
 			<div class="day-schedule-top">
-				<h2>${Strings.localize(Strings.data.daySchedule.heading)}</h2>
+				<h2>${Strings.localize(Strings.daySchedule.heading)}</h2>
 				<div class="day-schedule-nav">
 					<button 
 						type="button" 
 						data-role="prev-day" 
-						aria-label="${Strings.localize(Strings.data.daySchedule.prevDayAria)}"
+						aria-label="${Strings.localize(Strings.daySchedule.prevDayAria)}"
 					>&lt;</button>
 					<input 
 						type="date" 
 						data-role="date-picker" 
-						aria-label="${Strings.localize(Strings.data.daySchedule.selectDateAria)}" />
+						aria-label="${Strings.localize(Strings.daySchedule.selectDateAria)}" />
 					<button 
 						type="button" 
 						data-role="next-day" 
-						aria-label="${Strings.localize(Strings.data.daySchedule.nextDayAria)}"
+						aria-label="${Strings.localize(Strings.daySchedule.nextDayAria)}"
 					>&gt;</button>
 				</div>
 			</div>
@@ -77,7 +77,7 @@ function init(container, onPrevDay, onNextDay, onPickDate, onSelectTrack, timeZo
 			data-role="empty" 
 			class="day-schedule-empty" 
 			hidden
-		>${Strings.localize(Strings.data.daySchedule.empty)}</p>
+		>${Strings.localize(Strings.daySchedule.empty)}</p>
 		<ol data-role="list" class="day-schedule-list"></ol>
 	`;
 
@@ -191,7 +191,7 @@ function createChangeRow(item) {
 	const labelSpan = document.createElement("span");
 
 	labelSpan.className = "day-schedule-change-label";
-	labelSpan.textContent = Strings.localize(Strings.data.daySchedule.playlistUpdated);
+	labelSpan.textContent = Strings.localize(Strings.daySchedule.playlistUpdated);
 
 	li.append(timeSpan, labelSpan);
 

@@ -36,7 +36,7 @@ function init(container, count, onSelectTrack, timeZone = Format.getSystemTimeZo
 
 	root.className = "feature-up-next";
 	root.innerHTML = `
-		<h2>${Strings.localize(Strings.data.upNext.heading, { count })}</h2>
+		<h2>${Strings.localize(Strings.upNext.heading, { count })}</h2>
 		<ol data-role="list" class="up-next-list"></ol>
 	`;
 

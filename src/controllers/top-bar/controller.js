@@ -23,7 +23,7 @@ function init(container, onTabChange, initialTab = "main") {
 
 	const tabs = TAB_IDS.map((id) => ({
 		id,
-		label: Strings.localize(Strings.data.tabs[id])
+		label: Strings.localize(Strings.tabs[id])
 	}));
 
 	const currentTheme = Theme.getTheme();
@@ -32,7 +32,7 @@ function init(container, onTabChange, initialTab = "main") {
 		container,
 		tabs,
 		Strings.languages,
-		Strings.localize(Strings.data.theme[currentTheme]),
+		Strings.localize(Strings.theme[currentTheme]),
 		handleSelectTab,
 		handleToggleTheme,
 		(selectedLang) => Strings.setLang(selectedLang)
@@ -46,7 +46,7 @@ function handleToggleTheme() {
 	const nextTheme = Theme.toggle();
 
 	TopBarView.setThemeLabel(
-		Strings.localize(Strings.data.theme[nextTheme])
+		Strings.localize(Strings.theme[nextTheme])
 	);
 }
 
