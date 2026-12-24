@@ -4,23 +4,15 @@ import rawStrings from "../../data/strings.json" with { type: "json" };
 const STORAGE_KEY = "ztmy-tracker-lang";
 const DEFAULT_LANG = "en";
 
-let currentLang = DEFAULT_LANG;
-
-document.documentElement.lang = currentLang;
-
 export const Strings = deepFreeze({
-	lang: currentLang,
+	lang: getLang(),
 	languages: rawStrings.languages,
 	data: rawStrings.strings,
 	setLang,
 	localize
 });
 
-/** @type {StringsData} */
-let data = deepFreeze({
-	languages: { [DEFAULT_LANG]: "English" },
-	strings: {}
-});
+document.documentElement.lang = Strings.lang;
 
 /**
  * @param {LocalizedText?} localizedText
@@ -31,7 +23,7 @@ function localize(localizedText, params) {
 
 	if (!localizedText) return "";
 
-	let text = localizedText[currentLang];
+	let text = localizedText[Strings.lang];
 
 	if (!text) {
 		text = localizedText[DEFAULT_LANG];
@@ -51,7 +43,7 @@ function localize(localizedText, params) {
 function isSupported(lang) {
 
 	return typeof lang === "string" 
-		&& Object.hasOwn(data.languages, lang);
+		&& Object.hasOwn(rawStrings.languages, lang);
 }
 
 /**
@@ -88,7 +80,7 @@ function getLang() {
  */
 function setLang(lang) {
 
-	if (!isSupported(lang) || lang === currentLang) return;
+	if (!isSupported(lang) || lang === Strings.lang) return;
 
 	localStorage.setItem(STORAGE_KEY, lang);
 	location.reload();
