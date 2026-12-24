@@ -39,14 +39,14 @@ function init(container, onSearch, onToggleCategories, onSelectCategory, onSelec
 	selectTrackHandler = onSelectTrack;
 	selectCategoryHandler = onSelectCategory;
 
-	const placeholder = Strings.localize(Strings.data.currentCatalog.searchPlaceholder);
+	const placeholder = Strings.localize(Strings.currentCatalog.searchPlaceholder);
 
 	const root = document.createElement("section");
 
 	root.className = "feature-current-catalog";
 	root.innerHTML = `
 		<header class="catalog-header">
-			<h2>${Strings.localize(Strings.data.currentCatalog.heading)}</h2>
+			<h2>${Strings.localize(Strings.currentCatalog.heading)}</h2>
 			<div class="catalog-controls">
 				<input 
 					type="search" 
@@ -60,7 +60,7 @@ function init(container, onSearch, onToggleCategories, onSelectCategory, onSelec
 					data-role="toggle-categories" 
 					class="catalog-categories-btn" 
 					aria-pressed="false"
-				>${Strings.localize(Strings.data.currentCatalog.categoriesBtn)}</button>
+				>${Strings.localize(Strings.currentCatalog.categoriesBtn)}</button>
 			</div>
 			<div data-role="filter-badge" class="catalog-filter-badge" hidden></div>
 		</header>
@@ -109,7 +109,7 @@ function renderCategories(buckets, selectedBucket) {
 	if (!view) return;
 
 	const allCard = createCategorySquare(
-		Strings.localize(Strings.data.currentCatalog.all), 
+		Strings.localize(Strings.currentCatalog.all), 
 		"", 
 		selectedBucket === ""
 	);
@@ -168,7 +168,7 @@ function renderFilterBadge(selectedCategory) {
 	clearBtn.type = "button";
 	clearBtn.textContent = "×";
 
-	clearBtn.setAttribute("aria-label", Strings.localize(Strings.data.currentCatalog.clearFilterAria));
+	clearBtn.setAttribute("aria-label", Strings.localize(Strings.currentCatalog.clearFilterAria));
 
 	clearBtn.addEventListener("click", () => {
 		if (selectCategoryHandler) selectCategoryHandler("");

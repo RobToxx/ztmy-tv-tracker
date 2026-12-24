@@ -7,7 +7,7 @@ const DEFAULT_LANG = "en";
 export const Strings = deepFreeze({
 	lang: getLang(),
 	languages: rawStrings.languages,
-	data: rawStrings.strings,
+	...rawStrings.strings,
 	setLang,
 	localize
 });
