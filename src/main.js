@@ -8,7 +8,7 @@ import { AboutTrack } from "./controllers/about-track/controller.js";
 import { Theme } from "./utils/theme.js";
 import { PageChromeView } from "./controllers/page-chrome/view.js";
 
-const APP_VERSION = "v0.2.6";
+const APP_VERSION = "v0.2.7";
 
 const TICK_MS = 1000;
 
