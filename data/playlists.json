@@ -3,14 +3,18 @@
   "playlists": [
     {
       "stationId": "2zKW4oyYVZM",
-      "startedAt": "2026-12-24T06:51:51-06:00",
-      "measuredLength": 43355.1,
+      "startedAt": "2026-12-24T06:38:44-06:00",
+      "measuredLength": 44142.1,
       "note": {
-        "en": "Normal rotation resumed after Christmas block",
-        "ja": "クリスマス特別ブロック後の通常ローテーション再開",
-        "es": "Rotación normal reanudada tras el bloque de Navidad"
+        "en": "Christmas special block added to rotation",
+        "ja": "クリスマス特別ブロックをローテーションに追加",
+        "es": "Bloque especial de Navidad añadido a la rotación"
       },
       "tracks": [
+        "xmas-2026-apikura-rehearsal",
+        "xmas-2026-merry-xmas",
+        "xmas-2026-vertical-clip",
+        "xmas-2026-christmas-eve-cover",
         "zombie-crab-memories",
         "this-planet-feels-fake",
         "technopoor-ones-mind",
@@ -76,22 +80,6 @@
         "akanesasu-mv",
         "byoushinwo-kamu-mv",
         "omote-expo-full"
-      ]
-    },
-    {
-      "stationId": "2zKW4oyYVZM",
-      "startedAt": "2026-12-24T06:38:44-06:00",
-      "measuredLength": 787,
-      "note": {
-        "en": "Christmas special block (track lengths estimated)",
-        "ja": "クリスマス特別ブロック（各曲の長さは推定）",
-        "es": "Bloque especial de Navidad (duraciones estimadas)"
-      },
-      "tracks": [
-        "xmas-2026-apikura-rehearsal",
-        "xmas-2026-merry-xmas",
-        "xmas-2026-vertical-clip",
-        "xmas-2026-christmas-eve-cover"
       ]
     },
     {
