@@ -9,15 +9,15 @@ import { AboutTrack } from "./controllers/about-track/controller.js";
 import { Theme } from "./utils/theme.js";
 import { Strings } from "./data/strings.js";
 
-const APP_VERSION = "v0.3.1";
+const APP_VERSION = "v0.3.2";
 
 const TICK_MS = 1000;
 
 const PROD_HOSTNAME = "robtoxx.github.io";
 
 const COUNTER_THEME = "shimeji"
-const COUNTER_URL = `https://count.getloli.com/@ztmy-tv-counter?theme=${COUNTER_THEME}&padding=5&offset=0&align=top&scale=0.5&pixelated=0&darkmode=0&prefix=0`;
-const COUNTER_DEV_URL = `https://count.getloli.com/@ztmy-tv-counter-dev?theme=${COUNTER_THEME}&padding=5&offset=0&align=top&scale=0.5&pixelated=0&darkmode=0&prefix=0`;
+const COUNTER_URL = `https://count.getloli.com/@ztmy-tv-counter?theme=${COUNTER_THEME}&darkmode=0`;
+const COUNTER_DEV_URL = `https://count.getloli.com/@ztmy-tv-counter-dev?theme=${COUNTER_THEME}&darkmode=0&num=39871`;
 
 
 async function init() {
