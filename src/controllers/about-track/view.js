@@ -133,7 +133,7 @@ function render(trackId, track, source, nextPlayAt) {
 
 		if (source.description) {
 
-			view.sourceDesc.textContent = Strings.localize(source.description);
+			view.sourceDesc.innerHTML = Strings.localize(source.description);
 			view.sourceDesc.hidden = false;
 
 		} else {
