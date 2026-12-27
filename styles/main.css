@@ -1,5 +1,5 @@
 @import "./base.css";
-@import "./components/top-bar.css";
+@import "./components/tab-container.css";
 @import "./components/clock.css";
 @import "./components/now-playing.css";
 @import "./components/up-next.css";

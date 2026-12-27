@@ -44,6 +44,14 @@ dd {
 	padding-bottom: 0;
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.6rem 1rem;
+}
+
+.site-brand {
+	display: flex;
+	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 0.6rem;
 }
@@ -62,14 +70,64 @@ dd {
 	border: 1px solid GrayText;
 }
 
-.site-header {
-	padding-bottom: 0;
+.site-header-controls {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-left: auto;
 }
 
-.site-header h1 {
-	font-size: 1.15rem;
-	font-weight: 700;
-	margin: 0;
+.site-header-links,
+.site-header-settings {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+
+.site-header-settings {
+	padding-left: 0.75rem;
+	border-left: 1px solid GrayText;
+}
+
+.site-header-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: CanvasText;
+	text-decoration: none;
+	padding: 0.35rem;
+	opacity: 0.85;
+}
+
+.site-header-link:hover {
+	opacity: 1;
+}
+
+.site-header-link svg {
+	width: 1.35rem;
+	height: 1.35rem;
+	display: block;
+}
+
+.site-header-theme {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.35rem;
+	cursor: pointer;
+}
+
+.site-header-theme svg {
+	width: 1.35rem;
+	height: 1.35rem;
+	display: block;
+}
+
+.site-header-lang {
+	font: inherit;
+	font-size: 0.9rem;
+	padding: 0.35rem 0.75rem;
+	cursor: pointer;
 }
 
 .site-footer {
@@ -82,6 +140,19 @@ dd {
 	border-top: 1px solid GrayText;
 	font-size: 0.8rem;
 	color: GrayText;
+}
+
+.site-counter {
+	display: block;
+	height: 8rem;
+	width: auto;
+	max-width: 100%;
+	object-fit: contain;
+	margin: 1.25rem auto 0.25rem;
+}
+
+:root[data-theme="dark"] .site-counter {
+	filter: invert(0);
 }
 
 #app {
@@ -144,5 +215,24 @@ dd {
 
 	.layout-right > div:not([hidden]) > section {
 		max-height: 75vh;
+	}
+}
+
+@media (max-width: 640px) {
+	.site-header {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.5rem;
+	}
+
+	.site-header-controls {
+		width: 100%;
+		margin-left: 0;
+		justify-content: space-between;
+	}
+
+	.site-header-settings {
+		padding-left: 0;
+		border-left: 0;
 	}
 }
