@@ -16,9 +16,14 @@
         "en": "Unofficial fan-made project. Not affiliated with ZUTOMAYO (ずっと真夜中でいいのに。), ACAね, or Universal Music Japan. Timestamps and rotations are community-maintained estimates.",
         "ja": "本サイトはファンによる非公式コミュニティトラッカーです。ずっと真夜中でいいのに。・ACAね・ユニバーサル ミュージック合同会社とは一切関係ありません。再生予定時刻は有志のデータに基づく目安です。",
         "es": "Proyecto no oficial hecho por fans. Sin afiliación con ZUTOMAYO (ずっと真夜中でいいのに。), ACAね o Universal Music Japan. Los horarios y rotaciones son estimaciones mantenidas por la comunidad."
+      },
+      "visitorCounterAlt": {
+        "en": "Visitor counter",
+        "ja": "アクセスカウンター",
+        "es": "Contador de visitas"
       }
     },
-    "topBar": {
+    "header": {
       "languageAria": {
         "en": "Language",
         "ja": "言語",
