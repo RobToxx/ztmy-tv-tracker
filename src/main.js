@@ -1,3 +1,4 @@
+import { PageChrome } from "./controllers/page-chrome/controller.js";
 import { TabContainer } from "./controllers/tab-container/controller.js";
 import { Clock } from "./controllers/clock/controller.js";
 import { NowPlaying } from "./controllers/now-playing/controller.js";
@@ -6,7 +7,7 @@ import { DaySchedule } from "./controllers/day-schedule/controller.js";
 import { CurrentCatalog } from "./controllers/current-catalog/controller.js";
 import { AboutTrack } from "./controllers/about-track/controller.js";
 import { Theme } from "./utils/theme.js";
-import { PageChromeView } from "./controllers/page-chrome/view.js";
+import { Strings } from "./data/strings.js";
 
 const APP_VERSION = "v0.2.7";
 
@@ -25,16 +26,19 @@ async function init() {
 	const rightColumn = app.querySelector(".layout-right");
 
 	if (!leftColumn || !rightColumn) {
-		
+
 		renderError(app, "Missing required layout containers in document.");
 		return;
 	}
 
 	Theme.init();
 
-
-	PageChromeView.initHeader(app, APP_VERSION);
-	PageChromeView.initFooter(app);
+	PageChrome.initHeader(app, {
+		version: APP_VERSION,
+		xUrl: "https://x.com/NotRobToxx",
+		githubUrl: "https://github.com/RobToxx/ztmy-tv-tracker"
+	});
+	PageChrome.initFooter(app);
 
 	Clock.init(leftColumn);
 	NowPlaying.init(leftColumn);
@@ -85,7 +89,7 @@ function renderError(container, message) {
  * @param {number} now
  */
 function runAll(now) {
-	
+
 	Clock.run(now);
 	NowPlaying.run(now);
 	AboutTrack.run(now);

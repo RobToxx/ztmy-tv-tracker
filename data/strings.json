@@ -18,7 +18,7 @@
         "es": "Proyecto no oficial hecho por fans. Sin afiliación con ZUTOMAYO (ずっと真夜中でいいのに。), ACAね o Universal Music Japan. Los horarios y rotaciones son estimaciones mantenidas por la comunidad."
       }
     },
-    "topBar": {
+    "header": {
       "languageAria": {
         "en": "Language",
         "ja": "言語",
