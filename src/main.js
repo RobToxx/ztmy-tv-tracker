@@ -9,7 +9,7 @@ import { AboutTrack } from "./controllers/about-track/controller.js";
 import { Theme } from "./utils/theme.js";
 import { Strings } from "./data/strings.js";
 
-const APP_VERSION = "v0.2.7";
+const APP_VERSION = "v0.3.0";
 
 const TICK_MS = 1000;
 
