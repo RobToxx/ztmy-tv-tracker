@@ -142,6 +142,19 @@ dd {
 	color: GrayText;
 }
 
+.site-counter {
+	display: block;
+	height: 8rem;
+	width: auto;
+	max-width: 100%;
+	object-fit: contain;
+	margin: 1.25rem auto 0.25rem;
+}
+
+:root[data-theme="dark"] .site-counter {
+	filter: invert(0);
+}
+
 #app {
 	max-width: 1320px;
 	margin: 0 auto;

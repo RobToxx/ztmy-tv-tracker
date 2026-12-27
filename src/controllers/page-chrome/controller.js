@@ -35,11 +35,18 @@ function initHeader(target, config) {
 }
 
 /**
- * @param {HTMLElement} target
+ * @typedef {{
+ *   counterUrl?: string
+ * }} FooterConfig
  */
-function initFooter(target) {
 
-	PageChromeView.initFooter(target);
+/**
+ * @param {HTMLElement} target
+ * @param {FooterConfig} [config]
+ */
+function initFooter(target, config = {}) {
+
+	PageChromeView.initFooter(target, config);
 }
 
 function handleToggleTheme() {

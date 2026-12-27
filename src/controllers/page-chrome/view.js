@@ -143,15 +143,34 @@ function createHeaderLink(href, iconSvg, label, className) {
 
 /**
  * @param {HTMLElement} target
+ * @param {{ counterUrl?: string }} [config]
  */
-function initFooter(target) {
+function initFooter(target, config = {}) {
 
 	const footer = document.createElement("footer");
+
 	footer.className = "site-footer";
 
 	const p = document.createElement("p");
+
 	p.textContent = Strings.localize(Strings.site.disclaimer);
 
 	footer.appendChild(p);
+
+	if (config.counterUrl) {
+
+		const counter = document.createElement("img");
+
+		counter.className = "site-counter";
+		counter.src = config.counterUrl;
+		counter.alt = Strings.localize(Strings.site.visitorCounterAlt);
+		counter.loading = "lazy";
+		counter.addEventListener("error", () => {
+			counter.hidden = true;
+		});
+
+		footer.appendChild(counter);
+	}
+
 	target.after(footer);
 }

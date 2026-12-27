@@ -13,7 +13,16 @@ const APP_VERSION = "v0.2.7";
 
 const TICK_MS = 1000;
 
+const PROD_HOSTNAME = "robtoxx.github.io";
+
+const COUNTER_THEME = "shimeji"
+const COUNTER_URL = `https://count.getloli.com/@ztmy-tv-counter?theme=${COUNTER_THEME}&padding=5&offset=0&align=top&scale=0.5&pixelated=0&darkmode=0&prefix=0`;
+const COUNTER_DEV_URL = `https://count.getloli.com/@ztmy-tv-counter-dev?theme=${COUNTER_THEME}&padding=5&offset=0&align=top&scale=0.5&pixelated=0&darkmode=0&prefix=0`;
+
+
 async function init() {
+
+	const isProd = location.hostname === PROD_HOSTNAME;
 
 	/** @type {HTMLElement | null} */
 	const app = document.querySelector("#app");
@@ -38,7 +47,9 @@ async function init() {
 		xUrl: "https://x.com/NotRobToxx",
 		githubUrl: "https://github.com/RobToxx/ztmy-tv-tracker"
 	});
-	PageChrome.initFooter(app);
+	PageChrome.initFooter(app, {
+		counterUrl: isProd ? COUNTER_URL : COUNTER_DEV_URL
+	});
 
 	Clock.init(leftColumn);
 	NowPlaying.init(leftColumn);
