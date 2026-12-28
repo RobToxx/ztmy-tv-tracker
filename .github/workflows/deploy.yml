@@ -37,6 +37,12 @@ jobs:
             fi
           done
 
+      - name: Inject build ID
+        run: |
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          grep -q "__BUILD_ID__" src/features/update-notice/controller.js || { echo "Error: __BUILD_ID__ not found in src/features/update-notice/controller.js"; exit 1; }
+          sed -i "s|__BUILD_ID__|${SHORT_SHA}|g" src/features/update-notice/controller.js
+
       - name: Bundle JavaScript
         run: |
           npx --yes esbuild src/main.js \
@@ -55,8 +61,9 @@ jobs:
       - name: Version assets
         run: |
           SHORT_SHA="${GITHUB_SHA:0:7}"
-          grep -q "__BUILD_HASH__" _site/index.html || { echo "Error: __BUILD_HASH__ not found in _site/index.html"; exit 1; }
-          sed -i "s|__BUILD_HASH__|${SHORT_SHA}|g" _site/index.html
+          grep -q "__BUILD_ID__" _site/index.html || { echo "Error: __BUILD_ID__ not found in _site/index.html"; exit 1; }
+          sed -i "s|__BUILD_ID__|${SHORT_SHA}|g" _site/index.html
+          printf '%s' "${SHORT_SHA}" > _site/version
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
