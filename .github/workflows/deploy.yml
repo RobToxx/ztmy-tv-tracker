@@ -40,8 +40,8 @@ jobs:
       - name: Inject build ID
         run: |
           SHORT_SHA="${GITHUB_SHA:0:7}"
-          grep -q "__BUILD_ID__" src/features/update-notice/controller.js || { echo "Error: __BUILD_ID__ not found in src/features/update-notice/controller.js"; exit 1; }
-          sed -i "s|__BUILD_ID__|${SHORT_SHA}|g" src/features/update-notice/controller.js
+          grep -q "__BUILD_ID__" src/controllers/update-notice/controller.js || { echo "Error: __BUILD_ID__ not found in src/controllers/update-notice/controller.js"; exit 1; }
+          sed -i "s|__BUILD_ID__|${SHORT_SHA}|g" src/controllers/update-notice/controller.js
 
       - name: Bundle JavaScript
         run: |
