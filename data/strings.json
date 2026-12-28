@@ -215,6 +215,23 @@
         "ja": "YouTubeで開く",
         "es": "Abrir en YouTube"
       }
+    },
+    "updateNotice": {
+      "message": {
+        "en": "A new version is available.",
+        "ja": "新しいバージョンが利用できます。",
+        "es": "Hay una nueva versión disponible."
+      },
+      "reload": {
+        "en": "Reload",
+        "ja": "再読み込み",
+        "es": "Recargar"
+      },
+      "dismissAria": {
+        "en": "Dismiss update notice",
+        "ja": "更新通知を閉じる",
+        "es": "Cerrar aviso de actualización"
+      }
     }
   }
 }
