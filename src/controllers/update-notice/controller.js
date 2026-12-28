@@ -8,7 +8,7 @@ export const UpdateNotice = {
 };
 
 const BUILD_ID = "__BUILD_ID__";
-const CHECK_INTERVAL = 15 * 60 * 1000;
+const CHECK_INTERVAL = 5 * 60 * 1000;
 const SHA_PATTERN = /^[0-9a-f]{7}$/i;
 
 let nextCheckAt = 0;
@@ -37,12 +37,6 @@ function init(container) {
 		() => location.reload(),
 		() => dismiss()
 	);
-
-	document.addEventListener("visibilitychange", () => {
-		if (document.visibilityState === "visible") {
-			nextCheckAt = Math.min(nextCheckAt, Date.now());
-		}
-	});
 }
 
 /**
