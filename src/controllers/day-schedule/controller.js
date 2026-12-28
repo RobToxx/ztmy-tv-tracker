@@ -4,6 +4,7 @@ import { DayScheduleView } from "./view.js";
 
 export const DaySchedule = {
 	init,
+	onShow,
 	run,
 	setDay
 };
@@ -98,12 +99,19 @@ function selectDateString(dateStr) {
 	setDay(localDate.getTime());
 }
 
+function onShow() {
+
+	if (isFollowing) {
+		DayScheduleView.scrollToActive(false);
+	}
+}
+
 /**
  * @param {number} now
  * @param {boolean} [instantScroll=false]
  */
 function run(now, instantScroll = false) {
-	
+
 	if (!isTracking || now < dayStart) return;
 
 	if (now >= dayEnd) {
@@ -156,7 +164,7 @@ function run(now, instantScroll = false) {
 	nextUpdateAt = nextBoundary;
 
 	if (foundIndex !== activeIndex) {
-		
+
 		activeIndex = foundIndex;
 		DayScheduleView.setActiveIndex(activeIndex, isFollowing, !instantScroll);
 	}
