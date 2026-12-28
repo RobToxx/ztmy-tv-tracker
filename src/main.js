@@ -8,6 +8,7 @@ import { CurrentCatalog } from "./controllers/current-catalog/controller.js";
 import { AboutTrack } from "./controllers/about-track/controller.js";
 import { Theme } from "./utils/theme.js";
 import { Strings } from "./data/strings.js";
+import { UpdateNotice } from "./controllers/update-notice/controller.js";
 
 const APP_VERSION = "v0.3.3";
 
@@ -76,6 +77,8 @@ async function init() {
 
 	AboutTrack.init(app);
 
+	UpdateNotice.init(app);
+
 	runAll(Date.now());
 
 	setInterval(() => runAll(Date.now()), TICK_MS);
@@ -105,6 +108,7 @@ function runAll(now) {
 	NowPlaying.run(now);
 	AboutTrack.run(now);
 	TabContainer.run(now);
+	UpdateNotice.run(now);
 }
 
 init();
