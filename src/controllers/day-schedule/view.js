@@ -104,6 +104,7 @@ function init(
 				type="button" 
 				data-role="jump-active" 
 				class="day-schedule-jump" 
+				aria-label="${Strings.localize(Strings.daySchedule.jumpToActiveAria)}"
 				hidden
 			></button>
 		</div>
@@ -273,14 +274,12 @@ function updateJumpButton() {
 		btn.hidden = false;
 		btn.dataset.position = "top";
 		btn.textContent = "↑";
-		btn.setAttribute("aria-label", "Jump to current track");
 	}
 	else if (rowRect.top >= listRect.bottom) {
 
 		btn.hidden = false;
 		btn.dataset.position = "bottom";
 		btn.textContent = "↓";
-		btn.setAttribute("aria-label", "Jump to current track");
 	}
 	else {
 
