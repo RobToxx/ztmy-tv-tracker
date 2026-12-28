@@ -10,12 +10,13 @@ export const TabContainer = {
  *   id: string,
  *   label: string,
  *   init: (container: HTMLElement) => void,
- *   run?: (now: number) => void
+ *   run?: (now: number) => void,
+ * 	 onShow?: () => void,
  * }} TabDefinition
  */
 
-/** @type {Map<string, (now: number) => void>} */
-let tabRunners = new Map();
+/** @type {Map<string, TabDefinition} */
+let tabMap = new Map();
 
 let activeTabId = "";
 
@@ -25,7 +26,7 @@ let activeTabId = "";
  */
 function init(container, tabs) {
 
-	tabRunners = new Map();
+	tabMap = new Map();
 	activeTabId = tabs[0]?.id ?? "";
 
 	const panels = TabContainerView.init(container, tabs, handleSelectTab);
@@ -35,7 +36,7 @@ function init(container, tabs) {
 		const panel = panels.get(tab.id);
 
 		if (panel) tab.init(panel);
-		if (tab.run) tabRunners.set(tab.id, tab.run);
+		if (tab.run) tabMap.set(tab.id, tab);
 	}
 
 	if (activeTabId) {
@@ -51,6 +52,8 @@ function handleSelectTab(tabId) {
 	activeTabId = tabId;
 
 	TabContainerView.setActiveTab(tabId);
+
+	tabMap.get(activeTabId)?.onShow?.();
 	run(Date.now());
 }
 
@@ -59,7 +62,7 @@ function handleSelectTab(tabId) {
  */
 function run(now) {
 
-	const runner = tabRunners.get(activeTabId);
+	const runner = tabMap.get(activeTabId)?.run;
 
 	if (runner) runner(now);
 }

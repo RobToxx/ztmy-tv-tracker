@@ -66,7 +66,8 @@ async function init() {
 			id: "schedule",
 			label: Strings.localize(Strings.tabs.schedule),
 			init: (panel) => DaySchedule.init(panel, Date.now()),
-			run: (now) => DaySchedule.run(now)
+			run: (now) => DaySchedule.run(now),
+			onShow: () => DaySchedule.onShow()
 		},
 		{
 			id: "catalog",

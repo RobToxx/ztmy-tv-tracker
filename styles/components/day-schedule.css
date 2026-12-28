@@ -46,7 +46,16 @@
 	font-size: 0.95rem;
 }
 
+.day-schedule-list-wrap {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+}
+
 .day-schedule-list {
+	position: relative;
 	margin: 0;
 	padding: 0 0.25rem 0 0;
 	list-style: none;
@@ -54,6 +63,29 @@
 	display: flex;
 	flex-direction: column;
 	gap: 0.3rem;
+}
+
+.day-schedule-jump {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 2;
+	padding: 0.2rem 0.65rem;
+	font: inherit;
+	font-size: 0.85rem;
+	line-height: 1.2;
+	color: CanvasText;
+	background: Canvas;
+	border: 1px solid CanvasText;
+	cursor: pointer;
+}
+
+.day-schedule-jump[data-position="top"] {
+	top: 0.5rem;
+}
+
+.day-schedule-jump[data-position="bottom"] {
+	bottom: 0.5rem;
 }
 
 .day-schedule-btn {

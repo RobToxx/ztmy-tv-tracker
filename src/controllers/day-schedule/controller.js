@@ -4,6 +4,7 @@ import { DayScheduleView } from "./view.js";
 
 export const DaySchedule = {
 	init,
+	onShow,
 	run,
 	setDay
 };
@@ -13,6 +14,7 @@ let dayEnd = 0;
 let nextUpdateAt = 0;
 let activeIndex = -1;
 let isTracking = false;
+let isFollowing = true;
 
 /** @type {DayScheduleItem[]} */
 let cachedItems = [];
@@ -28,7 +30,14 @@ function init(container, dayTimestamp = Date.now()) {
 		() => shiftDay(-1),
 		() => shiftDay(1),
 		(dateValue) => selectDateString(dateValue),
-		(trackId) => AboutTrack.open(trackId)
+		(trackId) => AboutTrack.open(trackId),
+		() => {
+			isFollowing = true;
+			DayScheduleView.scrollToActive(true);
+		},
+		(following) => {
+			isFollowing = following;
+		}
 	);
 
 	setDay(dayTimestamp);
@@ -52,6 +61,7 @@ function setDay(dayTimestamp) {
 
 	nextUpdateAt = 0;
 	activeIndex = -1;
+	isFollowing = true;
 
 	const earliest = DayScheduleBuilder.getEarliestStart();
 	const hasRecords = dayEnd > earliest;
@@ -61,7 +71,7 @@ function setDay(dayTimestamp) {
 
 	DayScheduleView.renderDay(dayStart, cachedItems, hasRecords);
 
-	run(Date.now());
+	run(Date.now(), true);
 }
 
 /**
@@ -89,21 +99,36 @@ function selectDateString(dateStr) {
 	setDay(localDate.getTime());
 }
 
+function onShow() {
+
+	if (isFollowing) {
+		DayScheduleView.scrollToActive(false);
+	}
+}
+
 /**
  * @param {number} now
+ * @param {boolean} [instantScroll=false]
  */
-function run(now) {
-	
+function run(now, instantScroll = false) {
+
 	if (!isTracking || now < dayStart) return;
 
 	if (now >= dayEnd) {
+
+		if (isFollowing) {
+
+			setDay(now);
+
+			return;
+		}
 
 		isTracking = false;
 
 		if (activeIndex !== -1) {
 
 			activeIndex = -1;
-			DayScheduleView.setActiveIndex(-1);
+			DayScheduleView.setActiveIndex(-1, false, false);
 		}
 
 		return;
@@ -139,8 +164,8 @@ function run(now) {
 	nextUpdateAt = nextBoundary;
 
 	if (foundIndex !== activeIndex) {
-		
+
 		activeIndex = foundIndex;
-		DayScheduleView.setActiveIndex(activeIndex);
+		DayScheduleView.setActiveIndex(activeIndex, isFollowing, !instantScroll);
 	}
 }

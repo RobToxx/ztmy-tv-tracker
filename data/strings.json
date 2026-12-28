@@ -145,6 +145,11 @@
         "en": "Playlist updated",
         "ja": "プレイリスト更新",
         "es": "Lista de reproducción actualizada"
+      },
+      "jumpToActiveAria": {
+        "en": "Jump to current track",
+        "ja": "再生中の曲へ移動",
+        "es": "Ir a la pista actual"
       }
     },
     "currentCatalog": {
