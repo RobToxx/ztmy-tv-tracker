@@ -10,7 +10,7 @@ import { Theme } from "./utils/theme.js";
 import { Strings } from "./data/strings.js";
 import { UpdateNotice } from "./controllers/update-notice/controller.js";
 
-const APP_VERSION = "v0.3.5";
+const APP_VERSION = "v0.4.0";
 
 const TICK_MS = 1000;
 
