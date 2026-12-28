@@ -10,7 +10,7 @@ import { Theme } from "./utils/theme.js";
 import { Strings } from "./data/strings.js";
 import { UpdateNotice } from "./controllers/update-notice/controller.js";
 
-const APP_VERSION = "v0.3.4";
+const APP_VERSION = "v0.4.0";
 
 const TICK_MS = 1000;
 
@@ -66,7 +66,8 @@ async function init() {
 			id: "schedule",
 			label: Strings.localize(Strings.tabs.schedule),
 			init: (panel) => DaySchedule.init(panel, Date.now()),
-			run: (now) => DaySchedule.run(now)
+			run: (now) => DaySchedule.run(now),
+			onShow: () => DaySchedule.onShow()
 		},
 		{
 			id: "catalog",

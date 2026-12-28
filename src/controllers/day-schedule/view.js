@@ -4,7 +4,8 @@ import { Format } from "../../utils/format.js";
 export const DayScheduleView = {
 	init,
 	renderDay,
-	setActiveIndex
+	setActiveIndex,
+	scrollToActive
 };
 
 /**
@@ -14,6 +15,7 @@ export const DayScheduleView = {
  *   dateInput: HTMLInputElement,
  *   emptyMsg: HTMLElement,
  *   list: HTMLOListElement,
+ *   jumpBtn: HTMLButtonElement,
  *   rows: HTMLLIElement[]
  * } | null}
  */
@@ -28,7 +30,12 @@ let timeFormatter = null;
 /** @type {((trackId: string) => void) | null} */
 let selectTrackHandler = null;
 
+/** @type {((following: boolean) => void) | null} */
+let followChangeHandler = null;
+
 let currentActiveRow = -1;
+let isProgrammaticScroll = false;
+let scrollRaf = 0;
 
 /**
  * @param {HTMLElement} container
@@ -36,16 +43,29 @@ let currentActiveRow = -1;
  * @param {() => void} onNextDay
  * @param {(dateValue: string) => void} onPickDate
  * @param {(trackId: string) => void} onSelectTrack
+ * @param {() => void} onJumpToActive
+ * @param {(following: boolean) => void} onFollowChange
  * @param {string} [timeZone=Format.getSystemTimeZone()]
  */
-function init(container, onPrevDay, onNextDay, onPickDate, onSelectTrack, timeZone = Format.getSystemTimeZone()) {
+function init(
+	container,
+	onPrevDay,
+	onNextDay,
+	onPickDate,
+	onSelectTrack,
+	onJumpToActive,
+	onFollowChange,
+	timeZone = Format.getSystemTimeZone()
+) {
 
 	selectTrackHandler = onSelectTrack;
+	followChangeHandler = onFollowChange;
 
 	dateFormatter = Format.createDateFormatter(timeZone, Strings.lang);
 	timeFormatter = Format.createTimeFormatter(timeZone, Strings.lang);
 
 	currentActiveRow = -1;
+	isProgrammaticScroll = false;
 
 	const root = document.createElement("section");
 
@@ -78,18 +98,48 @@ function init(container, onPrevDay, onNextDay, onPickDate, onSelectTrack, timeZo
 			class="day-schedule-empty" 
 			hidden
 		>${Strings.localize(Strings.daySchedule.empty)}</p>
-		<ol data-role="list" class="day-schedule-list"></ol>
+		<div class="day-schedule-list-wrap">
+			<ol data-role="list" class="day-schedule-list"></ol>
+			<button 
+				type="button" 
+				data-role="jump-active" 
+				class="day-schedule-jump" 
+				aria-label="${Strings.localize(Strings.daySchedule.jumpToActiveAria)}"
+				hidden
+			></button>
+		</div>
 	`;
 
 	const prevBtn = /** @type {HTMLButtonElement} */ (root.querySelector("[data-role='prev-day']"));
 	const nextBtn = /** @type {HTMLButtonElement} */ (root.querySelector("[data-role='next-day']"));
 	const dateInput = /** @type {HTMLInputElement} */ (root.querySelector("[data-role='date-picker']"));
+	const list = /** @type {HTMLOListElement} */ (root.querySelector("[data-role='list']"));
+	const jumpBtn = /** @type {HTMLButtonElement} */ (root.querySelector("[data-role='jump-active']"));
 
 	prevBtn.addEventListener("click", onPrevDay);
 	nextBtn.addEventListener("click", onNextDay);
 	dateInput.addEventListener("change", () => {
 		if (dateInput.value) onPickDate(dateInput.value);
 	});
+
+	jumpBtn.addEventListener("click", onJumpToActive);
+
+	const markUserScroll = () => {
+		isProgrammaticScroll = false;
+	};
+
+	list.addEventListener("wheel", markUserScroll, { passive: true });
+	list.addEventListener("touchstart", markUserScroll, { passive: true });
+	list.addEventListener("pointerdown", markUserScroll, { passive: true });
+
+	list.addEventListener("scroll", () => {
+
+		if (!isProgrammaticScroll && followChangeHandler) {
+			followChangeHandler(false);
+		}
+
+		scheduleJumpButtonUpdate();
+	}, { passive: true });
 
 	container.appendChild(root);
 
@@ -98,7 +148,8 @@ function init(container, onPrevDay, onNextDay, onPickDate, onSelectTrack, timeZo
 		dayLabel: /** @type {HTMLElement} */ (root.querySelector("[data-role='day-label']")),
 		dateInput,
 		emptyMsg: /** @type {HTMLElement} */ (root.querySelector("[data-role='empty']")),
-		list: /** @type {HTMLOListElement} */ (root.querySelector("[data-role='list']")),
+		list,
+		jumpBtn,
 		rows: []
 	};
 }
@@ -116,6 +167,7 @@ function renderDay(dayStart, items, hasRecords) {
 	view.dateInput.value = formatIsoDate(dayStart);
 
 	currentActiveRow = -1;
+	view.jumpBtn.hidden = true;
 
 	if (!hasRecords || !items.length) {
 
@@ -141,8 +193,10 @@ function renderDay(dayStart, items, hasRecords) {
 
 /**
  * @param {number} index
+ * @param {boolean} [shouldScroll=false]
+ * @param {boolean} [smooth=true]
  */
-function setActiveIndex(index) {
+function setActiveIndex(index, shouldScroll = false, smooth = true) {
 
 	if (!view) return;
 
@@ -158,6 +212,78 @@ function setActiveIndex(index) {
 
 		view.rows[index].classList.add("is-active");
 		view.rows[index].setAttribute("aria-current", "true");
+
+		if (shouldScroll) {
+			scrollToActive(smooth);
+		}
+	}
+
+	updateJumpButton();
+}
+
+/**
+ * @param {boolean} [smooth=true]
+ */
+function scrollToActive(smooth = true) {
+
+	if (!view || currentActiveRow < 0 || currentActiveRow >= view.rows.length) return;
+
+	const list = view.list;
+	const row = view.rows[currentActiveRow];
+	const targetTop = row.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
+
+	isProgrammaticScroll = true;
+
+	list.scrollTo({
+		top: Math.max(0, targetTop),
+		behavior: smooth? "smooth" : "auto"
+	});
+
+	updateJumpButton();
+}
+
+function scheduleJumpButtonUpdate() {
+
+	if (scrollRaf) return;
+
+	scrollRaf = requestAnimationFrame(() => {
+
+		scrollRaf = 0;
+		updateJumpButton();
+	});
+}
+
+function updateJumpButton() {
+
+	if (!view) return;
+
+	const btn = view.jumpBtn;
+
+	if (currentActiveRow < 0 || currentActiveRow >= view.rows.length || view.list.hidden) {
+
+		btn.hidden = true;
+
+		return;
+	}
+
+	const listRect = view.list.getBoundingClientRect();
+	const rowRect = view.rows[currentActiveRow].getBoundingClientRect();
+
+	if (rowRect.bottom <= listRect.top) {
+
+		btn.hidden = false;
+		btn.dataset.position = "top";
+		btn.textContent = "↑";
+	}
+	else if (rowRect.top >= listRect.bottom) {
+
+		btn.hidden = false;
+		btn.dataset.position = "bottom";
+		btn.textContent = "↓";
+	}
+	else {
+
+		btn.hidden = true;
 	}
 }
 
@@ -243,7 +369,7 @@ function createTrackRow(item) {
 	durationSpan.textContent = `(${Format.duration(item.length)})`;
 
 	btn.append(indicator, timeSpan, titleSpan, durationSpan);
-	
+
 	btn.addEventListener("click", () => {
 		if (selectTrackHandler) selectTrackHandler(item.trackId);
 	});
