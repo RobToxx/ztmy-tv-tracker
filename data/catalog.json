@@ -1,6 +1,16 @@
 {
   "$schema": "./schemas/catalog.schema.json",
   "tracks": {
+    "fuji-rock-2026-full": {
+      "length": 3644.998,
+      "category": "concert",
+      "sourceId": "fuji-rock-2026",
+      "youtubeId": "MOn8bTEVGjE",
+      "title": {
+        "en": "[Full] ZUTOMAYO (SPICEEZ mode) Live at FUJI ROCK FESTIVAL '26 - PYRAMID GARDEN",
+        "ja": "【full】ずっと真夜中でいいのに。（スパイシーズ状態） Live at FUJI ROCK FESTIVAL ’26 - PYRAMID GARDEN"
+      }
+    },
     "xmas-2026-apikura-rehearsal": {
       "length": 485,
       "category": "special",
@@ -661,6 +671,61 @@
     }
   },
   "sources": {
+    "fuji-rock-2026": {
+      "type": "concert",
+      "year": 2026,
+      "name": {
+        "en": "FUJI ROCK FESTIVAL '26 ZUTOMAYO (in SPICEEZ mode)",
+        "ja": "FUJI ROCK FESTIVAL '26 ずっと真夜中でいいのに。 (スパイシーズ状態)"
+      },
+      "description": {
+        "en": [
+          "Special late-night appearance on July 25, 2026 (23:00–24:00 JST) at the PYRAMID GARDEN stage of FUJI ROCK FESTIVAL '26 (Naeba Ski Resort, Yuzawa, Niigata). Performed as SPICEEZ—a lineup centered around open-reel tape recorders and home-appliance instruments alongside Open Reel Ensemble members—mixing ZUTOMAYO songs with Open Reel Ensemble and SPICEEZ tracks.",
+          "",
+          "Setlist:",
+          "01. Spice is the Place",
+          "02. Dance of Magnesia (80 light-year journey)",
+          "03. antimony",
+          "04. Kimigaite Mizuninaru",
+          "05. cinnamonoon (teaspoon ver.)",
+          "06. Marine Blue Garden",
+          "07. High・Me",
+          "08. Tang Suan la tang",
+          "09. Superficial Me",
+          "10. lowmotion algae"
+        ],
+        "ja": [
+          "2026年7月25日（23:00〜24:00 JST）に苗場スキー場（新潟県湯沢町）の「FUJI ROCK FESTIVAL '26」PYRAMID GARDENステージで開催された特別出演公演。オープンリールテープレコーダーや家電楽器を中心とした特別編成「スパイシーズ状態」として出演し、ずとまよ楽曲に加えOpen Reel Ensemble楽曲やスパイシーズ楽曲が披露された。",
+          "",
+          "セットリスト:",
+          "01. Spice is the Place",
+          "02. マグネシア舞曲（80光年の旅）",
+          "03. アンチモン",
+          "04. 君がいて水になる",
+          "05. cinnamonoon（小さじver.）",
+          "06. マリンブルーの庭園",
+          "07. ハイ・ミー",
+          "08. 炭酸ラータン",
+          "09. 上辺の私自身なんだよ",
+          "10. lowmotion algae"
+        ],
+        "es": [
+          "Presentación especial nocturna el 25 de julio de 2026 (23:00–24:00 JST) en el escenario PYRAMID GARDEN del FUJI ROCK FESTIVAL '26 (Naeba Ski Resort, Yuzawa, Niigata). Interpretada en modo SPICEEZ—una formación centrada en magnetófonos de carrete abierto e instrumentos electrodomésticos junto con integrantes de Open Reel Ensemble—combinando canciones de ZUTOMAYO con piezas de Open Reel Ensemble y temas de SPICEEZ.",
+          "",
+          "Lista de canciones:",
+          "01. Spice is the Place",
+          "02. Dance of Magnesia (80 light-year journey)",
+          "03. antimony",
+          "04. Kimigaite Mizuninaru",
+          "05. cinnamonoon (teaspoon ver.)",
+          "06. Marine Blue Garden",
+          "07. High・Me",
+          "08. Tang Suan la tang",
+          "09. Superficial Me",
+          "10. lowmotion algae"
+        ]
+      }
+    },
     "xmas-special-2026": {
       "type": "special",
       "year": 2026,
