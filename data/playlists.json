@@ -4,17 +4,14 @@
     {
       "stationId": "2zKW4oyYVZM",
       "startedAt": "2026-12-31T10:18:31-06:00",
+      "measuredLength": 47000.098,
       "note": {
-        "en": "FUJI ROCK FESTIVAL '26 (SPICEEZ mode) added to rotation",
-        "ja": "FUJI ROCK FESTIVAL '26（スパイシーズ状態）をローテーションに追加",
-        "es": "FUJI ROCK FESTIVAL '26 (modo SPICEEZ) añadido a la rotación"
+        "en": "FUJI ROCK FESTIVAL '26 (SPICEEZ mode) added; Christmas special block removed",
+        "ja": "FUJI ROCK FESTIVAL '26（スパイシーズ状態）を追加・クリスマス特別ブロックを削除",
+        "es": "FUJI ROCK FESTIVAL '26 (modo SPICEEZ) añadido; bloque especial de Navidad eliminado"
       },
       "tracks": [
         "fuji-rock-2026-full",
-        "xmas-2026-apikura-rehearsal",
-        "xmas-2026-merry-xmas",
-        "xmas-2026-vertical-clip",
-        "xmas-2026-christmas-eve-cover",
         "zombie-crab-memories",
         "this-planet-feels-fake",
         "technopoor-ones-mind",
